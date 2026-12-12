@@ -15,7 +15,7 @@ Archivos:
 - **Abierta fuera de claude.ai** (en tu ordenador o en cualquier web): `local-store.js`
   sustituye esos servicios y guarda todo en el `localStorage` del navegador.
   - Los datos se quedan en ese navegador y en ese dispositivo; no se envían a ningún servidor.
-  - Si se borran los datos del navegador, se pierden: descarga el CSV del Resumen como copia.
+  - Si se borran los datos del navegador, se pierden: usa **Ajustes → Copia de seguridad**.
   - Google Drive y la lectura automática de facturas no están disponibles; los datos se rellenan a mano.
   - Las descargas (CSV y justificante en PDF) funcionan con normalidad.
 
@@ -27,3 +27,14 @@ python3 -m http.server 8000
 ```
 
 y abre http://localhost:8000
+
+## Copia de seguridad
+
+En **Ajustes → Copia de seguridad**:
+
+- **Descargar copia completa**: guarda un archivo `.json` con los datos del negocio,
+  las facturas emitidas y recibidas y los coches (los PDF de Drive no se incluyen, solo sus enlaces).
+- **Restaurar copia**: carga ese archivo y **sustituye** todos los datos actuales
+  (pide confirmación). Sirve para recuperar datos o pasarlos a otro dispositivo.
+
+Funciona igual dentro y fuera de claude.ai.

@@ -317,10 +317,36 @@ function viewAjustes(){
  '<div class="card"><h3 style="font-size:18px">Datos de tu negocio</h3><p class="mut" style="margin:6px 0 0">Sirven para reconocer tus facturas al leerlas y salen en los justificantes de compra.</p>'+emisorForm(emisor())+'<div style="margin-top:12px"><button class="btn p" id="sv1">Guardar datos</button></div></div>'+
  '<div class="card"><h3 style="font-size:18px">Google Drive</h3><p class="mut" style="margin:6px 0 12px">Las facturas se guardan en tu Drive dentro de <b>Gestión Compraventa</b>, separadas en <i>Facturas emitidas</i> y <i>Facturas recibidas</i>, por año y trimestre. La carpeta solo la ves tú.</p><div id="drvst" class="msg">'+(mcp?(a.drive?.root?'Carpeta conectada. <a href="https://drive.google.com/drive/folders/'+encodeURIComponent(a.drive.root)+'" target="_blank" rel="noopener">Abrir en Drive</a>':'Aún no se ha creado la carpeta. Se creará sola al subir la primera factura, o pulsa el botón.'):'Google Drive no está disponible en esta vista.')+'</div>'+(mcp?'<button class="btn" id="drv">Comprobar y crear carpetas</button>':'')+'</div>'+
  '<div class="card"><h3 style="font-size:18px">Importar facturas y coches</h3><p class="mut" style="margin:6px 0 12px">Lee el inventario y las facturas de las carpetas EMITIDAS y RECIBIDAS de tu Drive (también las que te comparte el gestor). Revisas todo antes de guardar y las ya importadas se saltan, así que puedes repetirlo cada mes.</p><button class="btn p" id="imp"'+(mcp&&sample?'':' disabled')+'>Importar desde Drive</button></div>'+
- (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li><li>Si borras los datos del navegador o usas otro dispositivo, no los verás. Descarga el Excel (CSV) del Resumen de vez en cuando como copia.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
+ '<div class="card"><h3 style="font-size:18px">Copia de seguridad</h3><p class="mut" style="margin:6px 0 12px">Descarga en un archivo todos tus datos: datos del negocio, facturas y coches. Guárdalo en un lugar seguro. Con <b>Restaurar copia</b> lo cargas en este u otro dispositivo; los archivos de Drive no se incluyen, solo sus enlaces.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="bk_dl">Descargar copia completa</button><label class="btn" style="position:relative">Restaurar copia<input type="file" id="bk_up" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>'+(A().ultimaCopia?'<p class="note">Última copia descargada: '+fdate(A().ultimaCopia)+'</p>':'')+'</div>'+
+ (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li><li>Si borras los datos del navegador o usas otro dispositivo, no los verás. Descarga la <b>copia completa</b> de vez en cuando y guárdala en un lugar seguro.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
  $('#sv1').onclick=async()=>{const e=readEmisor();if(!e.nombre||!e.nif)return toast('Pon al menos nombre y NIF',1);await saveAjustes({emisor:e});toast('Datos guardados')};
  if($('#imp'))$('#imp').onclick=importDrive;
+ $('#bk_dl').onclick=backupDownload;$('#bk_up').onchange=e=>{const fl=e.target.files[0];e.target.value='';if(fl)backupRestore(fl)};
  if($('#drv'))$('#drv').onclick=async e=>{e.target.disabled=true;$('#drvst').textContent='Conectando con Drive…';try{await ensurePath(['Facturas emitidas',y]);await ensurePath(['Facturas recibidas',y]);toast('Carpetas listas en Drive');render()}catch(err){$('#drvst').className='msg e';$('#drvst').textContent=driveErr(err);e.target.disabled=false}};
+}
+
+/* ---------- copia de seguridad ---------- */
+const BK_APP='gestion-compraventa',BK_VER=1;
+async function backupDownload(){
+ const strip=o=>JSON.parse(JSON.stringify(o));
+ const aj=strip(A());delete aj.ultimaCopia;
+ const data={app:BK_APP,version:BK_VER,creada:new Date().toISOString(),ajustes:aj,emitidas:strip(S.emi),recibidas:strip(S.rec),coches:strip(S.coches)};
+ await saveFile('Copia_GestionCompraventa_'+today()+'.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ await saveAjustes({ultimaCopia:today()});render();
+}
+async function backupRestore(fl){
+ let d;try{d=JSON.parse(await fl.text())}catch(_){return toast('El archivo no es una copia válida',1)}
+ if(!d||d.app!==BK_APP||!Array.isArray(d.emitidas)||!Array.isArray(d.recibidas)||!Array.isArray(d.coches))return toast('El archivo no es una copia de Gestión Compraventa',1);
+ if(+d.version>BK_VER)return toast('La copia es de una versión más nueva de la app',1);
+ const ok=it=>it&&typeof it==='object'&&typeof it.id==='string'&&it.id&&!it.id.includes('/');
+ const L={emitidas:d.emitidas.filter(ok),recibidas:d.recibidas.filter(ok),coches:d.coches.filter(ok)};
+ const fecha=d.creada?fdate(String(d.creada).slice(0,10)):'fecha desconocida';
+ if(!await confirmBox('Restaurar la copia del '+fecha+' ('+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas, '+L.coches.length+' coches). Se sustituyen TODOS los datos actuales de la app. ¿Seguir?','Restaurar'))return;
+ toast('Restaurando…');
+ const cur={emitidas:S.emi,recibidas:S.rec,coches:S.coches};
+ for(const k in L){const keep=new Set(L[k].map(x=>x.id));for(const x of cur[k])if(!keep.has(x.id))await delDoc(k,x.id);for(const x of L[k])await saveDoc(k,x)}
+ const prev=A().ultimaCopia||'';const aj=Object.assign({},d.ajustes||{});delete aj.ultimaCopia;if(prev)aj.ultimaCopia=prev;S.ajustes={};await saveAjustes(aj);
+ toast('Copia restaurada: '+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas y '+L.coches.length+' coches');render();
 }
 
 /* ---------- diálogo ---------- */
