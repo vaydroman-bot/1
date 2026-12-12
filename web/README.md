@@ -7,6 +7,8 @@ Archivos:
 - `index.html`: la app completa (HTML, CSS y JavaScript en un solo archivo).
 - `pdf.min.js` y `pdf.worker.min.js`: PDF.js (Mozilla, Apache 2.0) para leer y previsualizar los PDF.
 - `pdf-lib.min.js`: pdf-lib (MIT) para generar el justificante de compra en PDF.
+- `local-store.js`: guarda los datos en el navegador cuando la app no se abre en claude.ai.
+- `manifest.webmanifest`, `sw.js` e `icons/`: hacen la app instalable y que funcione sin conexión.
 
 ## Dónde se guardan los datos
 
@@ -51,3 +53,19 @@ Dirección: https://vaydroman-bot.github.io/1/
 
 Cada persona que abre la app guarda sus datos solo en su propio navegador; en
 GitHub únicamente está el código.
+
+## App instalable (móvil, tablet y ordenador)
+
+La versión publicada en GitHub Pages se puede instalar como una app:
+
+- **Android (Chrome, Edge, Samsung Internet)**: Ajustes → *Instalar app*, o en el menú del
+  navegador *Instalar app* / *Añadir a pantalla de inicio*.
+- **iPhone y iPad (Safari)**: Compartir → *Añadir a pantalla de inicio*.
+- **Ordenador (Chrome, Edge)**: el icono de instalar de la barra de direcciones.
+
+Una vez abierta, funciona sin conexión. `sw.js` guarda la app en el dispositivo; la
+publicación cambia `VERSION` en cada despliegue y, cuando hay una versión nueva, la app
+muestra «Hay una versión nueva · Actualizar».
+
+La app pide al navegador almacenamiento persistente para que no borre los datos cuando
+falte espacio, pero aun así conviene descargar la copia completa de vez en cuando.
