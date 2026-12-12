@@ -130,6 +130,7 @@ legend{font-weight:700;padding:0 6px}
 <div id="ov" role="dialog" aria-modal="true"></div>
 <div id="toast" role="status"></div>
 
+<script src="local-store.js"></script>
 <script src="pdf-lib.min.js"></script>
 <script>
 {
@@ -316,7 +317,7 @@ function viewAjustes(){
  '<div class="card"><h3 style="font-size:18px">Datos de tu negocio</h3><p class="mut" style="margin:6px 0 0">Sirven para reconocer tus facturas al leerlas y salen en los justificantes de compra.</p>'+emisorForm(emisor())+'<div style="margin-top:12px"><button class="btn p" id="sv1">Guardar datos</button></div></div>'+
  '<div class="card"><h3 style="font-size:18px">Google Drive</h3><p class="mut" style="margin:6px 0 12px">Las facturas se guardan en tu Drive dentro de <b>Gestión Compraventa</b>, separadas en <i>Facturas emitidas</i> y <i>Facturas recibidas</i>, por año y trimestre. La carpeta solo la ves tú.</p><div id="drvst" class="msg">'+(mcp?(a.drive?.root?'Carpeta conectada. <a href="https://drive.google.com/drive/folders/'+encodeURIComponent(a.drive.root)+'" target="_blank" rel="noopener">Abrir en Drive</a>':'Aún no se ha creado la carpeta. Se creará sola al subir la primera factura, o pulsa el botón.'):'Google Drive no está disponible en esta vista.')+'</div>'+(mcp?'<button class="btn" id="drv">Comprobar y crear carpetas</button>':'')+'</div>'+
  '<div class="card"><h3 style="font-size:18px">Importar facturas y coches</h3><p class="mut" style="margin:6px 0 12px">Lee el inventario y las facturas de las carpetas EMITIDAS y RECIBIDAS de tu Drive (también las que te comparte el gestor). Revisas todo antes de guardar y las ya importadas se saltan, así que puedes repetirlo cada mes.</p><button class="btn p" id="imp"'+(mcp&&sample?'':' disabled')+'>Importar desde Drive</button></div>'+
- '<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>';
+ (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li><li>Si borras los datos del navegador o usas otro dispositivo, no los verás. Descarga el Excel (CSV) del Resumen de vez en cuando como copia.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
  $('#sv1').onclick=async()=>{const e=readEmisor();if(!e.nombre||!e.nif)return toast('Pon al menos nombre y NIF',1);await saveAjustes({emisor:e});toast('Datos guardados')};
  if($('#imp'))$('#imp').onclick=importDrive;
  if($('#drv'))$('#drv').onclick=async e=>{e.target.disabled=true;$('#drvst').textContent='Conectando con Drive…';try{await ensurePath(['Facturas emitidas',y]);await ensurePath(['Facturas recibidas',y]);toast('Carpetas listas en Drive');render()}catch(err){$('#drvst').className='msg e';$('#drvst').textContent=driveErr(err);e.target.disabled=false}};
@@ -656,6 +657,7 @@ render();
  if(!myId){clearTimeout(to);return showErr('No se pudo identificar tu cuenta.')}
  let owner=false;try{owner=await user.isOwner()}catch(_){}
  if(!owner)$('#lock').textContent='🔒 Datos privados de tu cuenta';
+ if(claude.standalone)$('#lock').innerHTML='💾 <span>Datos en este navegador</span>';
  clearTimeout(to);
  db.doc('data/users/'+myId+'/ajustes').onSnapshot(s=>{S.ajustes=s.exists?s.data():{};S.loaded.a=1;render()},e=>showErr('No se pudieron leer los ajustes: '+(e?.message||e)));
  sub('emitidas','emi');sub('recibidas','rec');sub('coches','coches');
