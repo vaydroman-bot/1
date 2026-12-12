@@ -9,6 +9,7 @@ Archivos:
 - `pdf-lib.min.js`: pdf-lib (MIT) para generar el justificante de compra en PDF.
 - `local-store.js`: guarda los datos en el navegador cuando la app no se abre en claude.ai.
 - `manifest.webmanifest`, `sw.js` e `icons/`: hacen la app instalable y que funcione sin conexión.
+- `config.js`, `cloud-sync.js` y `supabase.min.js` (supabase-js 2.119.2, MIT): cuentas y datos en la nube.
 
 ## Dónde se guardan los datos
 
@@ -69,3 +70,17 @@ muestra «Hay una versión nueva · Actualizar».
 
 La app pide al navegador almacenamiento persistente para que no borre los datos cuando
 falte espacio, pero aun así conviene descargar la copia completa de vez en cuando.
+
+## Cuentas y datos en la nube
+
+Con `config.js` relleno (ver `supabase/README.md`), en **Ajustes → Cuenta y nube** se entra con
+el email y un código de 6 cifras, sin contraseña. Después:
+
+- La app sigue trabajando con los datos del dispositivo, así funciona igual sin conexión.
+- Cada cambio se sube solo; los de otros dispositivos llegan al abrir la app, al volver la
+  conexión y cada minuto. Arriba se ve el estado: *Sincronizado*, *Sin conexión · N sin subir*…
+- Si un dispositivo ya tenía datos y la cuenta también, la app pregunta si juntarlos o usar
+  solo los de la cuenta. Al juntar, los datos del negocio de la cuenta se respetan.
+- Al cerrar sesión se quitan los datos del dispositivo; siguen en la cuenta.
+
+Con `config.js` vacío no aparece nada de esto y la app funciona solo en el dispositivo.

@@ -7,7 +7,10 @@ const VERSION = 'gc-2026-12-12-1';
 const SHELL = [
   './',
   'index.html',
+  'config.js',
+  'supabase.min.js',
   'local-store.js',
+  'cloud-sync.js',
   'pdf-lib.min.js',
   'pdf.min.js',
   'pdf.worker.min.js',

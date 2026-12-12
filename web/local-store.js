@@ -7,6 +7,9 @@
  * - downloads → descarga normal del navegador
  * - mcp, sample (Google Drive y lectura automática) → no disponibles;
  *   la app ya lo tiene en cuenta y pide rellenar los datos a mano.
+ *
+ * window.claude.local expone lo que necesita cloud-sync.js para sincronizar
+ * con la nube: avisa de cada cambio y aplica los que llegan de otros dispositivos.
  */
 (() => {
   if (typeof window.claude !== 'undefined') return; // dentro de claude.ai: no hacer nada
@@ -14,6 +17,7 @@
   const PREFIX = 'gc:';
   const LOCAL_ID = 'local';
   const docListeners = new Map(); // ruta → Set<{ok, err}>
+  const writeHooks = new Set();   // fn(ruta, valor | null) en cada cambio hecho en este dispositivo
   const colListeners = new Map(); // ruta → Set<{ok, err}>
 
   const key = path => PREFIX + path;
@@ -68,11 +72,17 @@
       return {
         async get() { return docSnap(path); },
         async set(obj) {
-          try { localStorage.setItem(key(path), JSON.stringify(obj)); }
+          const val = JSON.parse(JSON.stringify(obj));
+          try { localStorage.setItem(key(path), JSON.stringify(val)); }
           catch (e) { throw quotaError(e); }
           notify(path);
+          for (const h of writeHooks) { try { h(path, val); } catch (_) {} }
         },
-        async delete() { localStorage.removeItem(key(path)); notify(path); },
+        async delete() {
+          localStorage.removeItem(key(path));
+          notify(path);
+          for (const h of writeHooks) { try { h(path, null); } catch (_) {} }
+        },
         onSnapshot(ok, err) { return listen(docListeners, path, docSnap, ok, err); },
       };
     },
@@ -113,9 +123,31 @@
     },
   };
 
+  // Para la sincronización con la nube
+  const local = {
+    onWrite(fn) { writeHooks.add(fn); return () => writeHooks.delete(fn); },
+    read: readDoc,
+    // Cambio llegado de la nube: se guarda y se avisa a la app, sin volver a subirlo
+    apply(path, value) {
+      if (value == null) localStorage.removeItem(key(path));
+      else localStorage.setItem(key(path), JSON.stringify(value));
+      notify(path);
+    },
+    paths() {
+      const out = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(PREFIX)) out.push(k.slice(PREFIX.length));
+      }
+      return out;
+    },
+    clear() { for (const p of local.paths()) local.apply(p, null); },
+  };
+
   const services = { db, user, downloads };
   window.claude = {
     standalone: true,
+    local,
     use(name) {
       return name in services
         ? Promise.resolve(services[name])
