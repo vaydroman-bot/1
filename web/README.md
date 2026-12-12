@@ -38,3 +38,16 @@ En **Ajustes → Copia de seguridad**:
   (pide confirmación). Sirve para recuperar datos o pasarlos a otro dispositivo.
 
 Funciona igual dentro y fuera de claude.ai.
+
+## Publicación en GitHub Pages
+
+El flujo `.github/workflows/pages.yml` publica la carpeta `web/` cada vez que
+cambia en la rama `main` (y también se puede lanzar a mano desde la pestaña Actions).
+
+Para activarlo, una sola vez: **Settings → Pages → Build and deployment → Source:
+GitHub Actions**.
+
+Dirección: https://vaydroman-bot.github.io/1/
+
+Cada persona que abre la app guarda sus datos solo en su propio navegador; en
+GitHub únicamente está el código.
