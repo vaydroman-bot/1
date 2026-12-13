@@ -2,9 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a56">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compraventa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Gestión Compraventa</title>
-<meta name="claude:search" content="Prototipo de app de gestión para compraventas de coches y talleres. Registra facturas emitidas y recibidas subiendo el PDF o una foto, calcula el coste y el margen de cada coche, el IVA del margen REBU y un resumen trimestral, y genera justificantes de compra a particulares. No emite facturas.">
+<meta name="claude:search" content="App de gestión para compraventas de coches y talleres, instalable en el móvil y la tablet. Registra facturas emitidas y recibidas subiendo el PDF o una foto, calcula el coste y el margen de cada coche, el IVA del margen REBU y un resumen trimestral, y genera justificantes de compra a particulares. No emite facturas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +47,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 <body>
 
 <style>
-header{background:var(--navy);color:#fff}
+header{background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .hw{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{background:#fff;border-radius:10px;padding:6px 10px;display:flex}
 .logo img{height:34px;display:block}
@@ -50,6 +58,17 @@ header{background:var(--navy);color:#fff}
 nav{max-width:1240px;margin:0 auto;padding:10px 16px 0;display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:#ffffffc0;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .sh{display:none}
+@media(max-width:600px){
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:none;margin:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;background:var(--navy);box-shadow:0 -4px 16px #0003;overflow:hidden}
+ nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:12px;min-height:56px}
+ nav a[aria-current=page]{background:#ffffff26;color:#fff}
+ nav svg{display:block}nav .lg{display:none}nav .sh{display:block}
+ body main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ body #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .hw{padding-bottom:12px}
+}
 @media(max-width:600px){.hw{gap:12px;padding-top:12px}.ht h1{font-size:19px}.ht p{display:none}.lock>span{display:none}.lock{padding:6px 9px}nav a{padding:10px 12px}}
 </style>
 <header>
@@ -59,11 +78,11 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
   <span class="lock" id="lock">🔒 <span>Datos privados</span></span>
  </div>
  <nav id="nav">
-  <a href="#emitidas">Facturas emitidas</a>
-  <a href="#recibidas">Facturas recibidas</a>
-  <a href="#coches">Coches</a>
-  <a href="#resumen">Resumen</a>
-  <a href="#ajustes">Ajustes</a>
+  <a href="#emitidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 17v-6m-3 3 3-3 3 3"/></svg><span class="lg">Facturas emitidas</span><span class="sh">Emitidas</span></a>
+  <a href="#recibidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg><span class="lg">Facturas recibidas</span><span class="sh">Recibidas</span></a>
+  <a href="#coches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M3 12h18"/></svg><span class="lg">Coches</span><span class="sh">Coches</span></a>
+  <a href="#resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span class="lg">Resumen</span><span class="sh">Resumen</span></a>
+  <a href="#ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="lg">Ajustes</span><span class="sh">Ajustes</span></a>
  </nav>
 </header>
 
@@ -108,7 +127,7 @@ label.btn{font-size:16px}
 .g2w{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 @media(max-width:600px){.g2>.fm{grid-column:1/-1}}
 @media(max-width:600px){.drop{padding:16px}.db{padding:14px 12px}fieldset{padding:10px 12px 14px}}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 12px}
+.g2{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 12px}
 fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0;background:var(--card);display:grid;gap:12px}
 legend{font-weight:700;padding:0 6px}
 .ln{display:grid;grid-template-columns:minmax(0,3fr) 70px 110px 80px 44px;gap:8px;align-items:end}
@@ -126,11 +145,19 @@ legend{font-weight:700;padding:0 6px}
 @media(max-width:640px){.exl{grid-template-columns:minmax(0,1fr) auto 44px}.exl .ec{grid-column:1/-1}}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;display:none;z-index:20;max-width:calc(100% - 24px)}
 #toast.e{background:var(--acc)}
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:none;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px #0004;border-radius:12px;padding:8px 8px 8px 16px;width:max-content;max-width:calc(100% - 24px);font-weight:600}
+#upd.on{display:flex}
+@media(max-width:600px){#upd{bottom:calc(80px + env(safe-area-inset-bottom))}}
+.steps{margin:8px 0 0;padding-left:20px;color:var(--mut)}.steps li{margin:4px 0}
 </style>
 <div id="ov" role="dialog" aria-modal="true"></div>
 <div id="toast" role="status"></div>
+<div id="upd" role="status"><span>Hay una versión nueva</span><button class="btn p" id="updb">Actualizar</button></div>
 
+<script src="config.js"></script>
+<script src="supabase.min.js"></script>
 <script src="local-store.js"></script>
+<script src="cloud-sync.js"></script>
 <script src="pdf-lib.min.js"></script>
 <script>
 {
@@ -150,6 +177,7 @@ const TIPOS={taller:'Trabajo de taller',venta_iva:'Venta vehículo · IVA genera
 const CATS=['Compra vehículo','Piezas y recambios','Pintura y materiales','Transporte','ITV, DGT y gestoría','Herramientas','Local y suministros','Seguros','Combustible','Publicidad','Otros'];
 const REBU_TXT='Régimen especial de los bienes usados';
 const DEFAULT_NEXT={};
+const SA=!!(window.claude&&window.claude.standalone);
 
 let db=null,user=null,mcp=null,sample=null,downloads=null,myId=null;
 const S={ajustes:null,emi:[],rec:[],coches:[],loaded:{a:0,e:0,r:0,c:0}};
@@ -219,12 +247,13 @@ function render(){
 addEventListener('hashchange',render);
 
 function viewSetup(){
- $('#main').innerHTML='<div class="card" style="max-width:720px"><h2 style="font-size:26px;font-weight:800">Primero, los datos de tu negocio</h2><p class="mut">Solo una vez. Sirven para reconocer tus facturas y salen en los justificantes de compra. Se guardan en tu espacio privado.</p>'+emisorForm({})+'<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="sv">Guardar y empezar</button></div></div>';
+ $('#main').innerHTML='<div class="card" style="max-width:720px"><h2 style="font-size:26px;font-weight:800">Primero, los datos de tu negocio</h2><p class="mut">Solo una vez. Sirven para reconocer tus facturas y salen en los justificantes de compra. '+(SA?'Se guardan en este navegador.':'Se guardan en tu espacio privado.')+'</p>'+(CLOUD&&!CLOUD.state.user?'<p class="msg">¿Ya usas la app en otro dispositivo? <a href="#ajustes">Entra con tu cuenta</a> y se cargarán tus datos.</p>':'')+emisorForm({})+'<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="sv">Guardar y empezar</button></div></div>';
  $('#sv').onclick=async()=>{const e=readEmisor();if(!e.nombre||!e.nif)return toast('Pon al menos nombre y NIF',1);await saveAjustes({emisor:e});toast('Datos guardados');render()};
 }
 function emisorForm(e){
  const f=(k,l,ph)=>'<label>'+l+'<input id="em_'+k+'" value="'+esc(e[k]||'')+'" placeholder="'+esc(ph||'')+'"></label>';
- return '<div class="g2" style="margin-top:12px">'+f('nombre','Nombre o razón social')+f('nif','NIF')+f('dir','Dirección','Calle, número, piso')+f('cp','Código postal')+f('ciudad','Ciudad')+f('prov','Provincia y país','Alicante, España')+f('tel','Teléfono (opcional)')+f('email','Email (opcional)')+'</div>';
+ const w=h=>h.replace('<label>','<label class="fm">');
+ return '<div class="g2" style="margin-top:12px">'+w(f('nombre','Nombre o razón social'))+f('nif','NIF')+f('tel','Teléfono (opcional)')+w(f('dir','Dirección','Calle, número, piso'))+f('cp','Código postal')+f('ciudad','Ciudad')+f('prov','Provincia y país','Alicante, España')+f('email','Email (opcional)')+'</div>';
 }
 const readEmisor=()=>{const o={};for(const k of['nombre','nif','dir','cp','ciudad','prov','tel','email'])o[k]=$('#em_'+k).value.trim();return o};
 
@@ -239,9 +268,9 @@ const inF=(st,f)=>(f.fecha||'').startsWith(st.y)&&(st.q==='0'||String(qOf(f.fech
 function driveCell(x){return x.driveId?'<a class="pill o" href="https://drive.google.com/file/d/'+encodeURIComponent(x.driveId)+'/view" target="_blank" rel="noopener">En Drive ✓</a>':'<span class="pill">Sin subir</span>'}
 function viewEmi(){
  const list=S.emi.filter(f=>inF(fEmi,f)).sort((a,b)=>(b.fecha+b.num).localeCompare(a.fecha+a.num));
- let tb=0,ti=0,tt=0;const rows=list.map(f=>{const t=calcEmi(f);tb+=t.base;ti+=t.iva;tt+=t.total;return'<tr class="rowa" data-id="'+esc(f.id)+'"><td><b>'+esc(f.num)+'</b></td><td>'+fdate(f.fecha)+'</td><td>'+esc(f.cliente?.nombre)+'</td><td><span class="pill'+(f.tipo==='venta_rebu'?' r':'')+'">'+esc(TIPOS[f.tipo])+'</span></td><td class="n">'+eur(t.base)+'</td><td class="n">'+eur(t.iva)+'</td><td class="n"><b>'+eur(t.total)+'</b></td><td>'+driveCell(f)+'</td></tr>'}).join('');
+ let tb=0,ti=0,tt=0;const rows=list.map(f=>{const t=calcEmi(f);tb+=t.base;ti+=t.iva;tt+=t.total;return'<tr class="rowa" data-id="'+esc(f.id)+'"><td><b>'+esc(f.num)+'</b></td><td>'+fdate(f.fecha)+'</td><td>'+esc(f.cliente?.nombre)+'</td><td><span class="pill'+(f.tipo==='venta_rebu'?' r':'')+'">'+esc(TIPOS[f.tipo])+'</span></td><td class="n">'+eur(t.base)+'</td><td class="n">'+eur(t.iva)+'</td><td class="n"><b>'+eur(t.total)+'</b></td>'+(SA?'':'<td>'+driveCell(f)+'</td>')+'</tr>'}).join('');
  $('#main').innerHTML='<div class="bar"><h2>Facturas emitidas</h2>'+filtBar(fEmi,S.emi,'fe')+'<button class="btn a" id="nueva">+ Añadir factura emitida</button></div>'+
- (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA repercutido</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total facturado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th><th>Drive</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No hay facturas en este periodo. Pulsa <b>Añadir factura emitida</b> y sube el PDF o una foto de la factura que hiciste con tu programa de facturación.</div>');
+ (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA repercutido</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total facturado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No hay facturas en este periodo. Pulsa <b>Añadir factura emitida</b> y sube el PDF o una foto de la factura que hiciste con tu programa de facturación.</div>');
  bindFilt(fEmi,'fe');$('#nueva').onclick=()=>editEmi(null);
  for(const tr of document.querySelectorAll('tr[data-id]'))tr.onclick=()=>editEmi(S.emi.find(f=>f.id===tr.dataset.id));
 }
@@ -250,9 +279,9 @@ function viewEmi(){
 let fRec={y:String(new Date().getFullYear()),q:'0'};
 function viewRec(){
  const list=S.rec.filter(f=>inF(fRec,f)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
- let tb=0,ti=0,tt=0;const rows=list.map(r=>{tb+=num(r.base);if(r.deducible)ti+=num(r.iva);tt+=num(r.total);const c=S.coches.find(c=>c.id===r.cocheId);return'<tr class="rowa" data-id="'+esc(r.id)+'"><td>'+fdate(r.fecha)+'</td><td><b>'+esc(r.proveedor)+'</b><div class="mut" style="font-size:13px">'+esc(r.numero)+'</div></td><td>'+esc(r.categoria)+(r.regimen==='rebu'?' <span class="pill r">REBU</span>':'')+'</td><td>'+(c?esc(cocheLbl(c)):'<span class="mut">General</span>')+'</td><td class="n">'+eur(r.base)+'</td><td class="n">'+eur(r.iva)+'</td><td class="n"><b>'+eur(r.total)+'</b></td><td>'+driveCell(r)+'</td></tr>'}).join('');
+ let tb=0,ti=0,tt=0;const rows=list.map(r=>{tb+=num(r.base);if(r.deducible)ti+=num(r.iva);tt+=num(r.total);const c=S.coches.find(c=>c.id===r.cocheId);return'<tr class="rowa" data-id="'+esc(r.id)+'"><td>'+fdate(r.fecha)+'</td><td><b>'+esc(r.proveedor)+'</b><div class="mut" style="font-size:13px">'+esc(r.numero)+'</div></td><td>'+esc(r.categoria)+(r.regimen==='rebu'?' <span class="pill r">REBU</span>':'')+'</td><td>'+(c?esc(cocheLbl(c)):'<span class="mut">General</span>')+'</td><td class="n">'+eur(r.base)+'</td><td class="n">'+eur(r.iva)+'</td><td class="n"><b>'+eur(r.total)+'</b></td>'+(SA?'':'<td>'+driveCell(r)+'</td>')+'</tr>'}).join('');
  $('#main').innerHTML='<div class="bar"><h2>Facturas recibidas</h2>'+filtBar(fRec,S.rec,'fr')+'<button class="btn a" id="nueva">+ Añadir factura</button></div>'+
- (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA soportado deducible</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total pagado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th>Coche</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th><th>Drive</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">Aún no hay facturas recibidas en este periodo. Pulsa <b>Añadir factura</b>, sube el PDF o una foto y se rellena sola.</div>');
+ (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA soportado deducible</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total pagado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th>Coche</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">Aún no hay facturas recibidas en este periodo. Pulsa <b>Añadir factura</b>, sube el PDF o una foto y se rellena sola.</div>');
  bindFilt(fRec,'fr');$('#nueva').onclick=()=>editRec(null);
  for(const tr of document.querySelectorAll('tr[data-id]'))tr.onclick=()=>editRec(S.rec.find(f=>f.id===tr.dataset.id));
 }
@@ -269,7 +298,7 @@ function viewCoches(){
  (list.length?'<div class="cars">'+list.map(({c,k})=>'<button class="car" data-id="'+esc(c.id)+'"><h3>'+esc(c.modelo||'Sin modelo')+'</h3><div class="cm"><span class="plate">'+esc(c.matricula||'—')+'</span>'+(k.vendido?'<span class="pill o">Vendido</span>':'<span class="pill">'+esc(c.estado||'En taller')+'</span>')+'</div>'+
  '<div class="cl"><span class="mut">Compra</span><span>'+eur(k.compraCoste)+'</span></div><div class="cl"><span class="mut">Reparación y gastos</span><span>'+eur(k.gastos)+'</span></div><div class="cl"><span class="mut">Total invertido</span><b>'+eur(k.invertido)+'</b></div>'+
  (k.vendido?'<div class="cl"><span class="mut">Venta</span><span>'+eur(k.venta)+'</span></div>'+(k.ivaRebu?'<div class="cl"><span class="mut">IVA del margen (REBU)</span><span>−'+eur(k.ivaRebu)+'</span></div>':'')+'<div class="cl t"><span>Beneficio</span><span class="'+(k.benef>=0?'pos':'neg')+'">'+eur(k.benef)+'</span></div>':(num(c.precioObjetivo)?'<div class="cl t"><span>Si vendes a '+eur(c.precioObjetivo)+'</span><span class="pos">'+eur(num(c.precioObjetivo)-k.invertido)+'</span></div>':''))+
- (k.dias!=null?'<div class="mut" style="font-size:13px;margin-top:6px">'+k.dias+' días '+(k.vendido?'hasta venderlo':'en stock')+'</div>':'')+'</button>').join('')+'</div>':'<div class="card empty">No hay coches aquí. Pulsa <b>Nuevo coche</b> y después asígnale sus facturas de compra y de gastos.</div>');
+ (k.dias!=null?'<div class="mut" style="font-size:13px;margin-top:6px">'+k.dias+' días '+(k.vendido?'hasta venderlo':'en stock')+'</div>':'')+'</button>').join('')+'</div>':'<div class="card empty">'+(all.length?(fCar==='activos'?'No tienes coches en stock.':fCar==='vendidos'?'Aún no has vendido ningún coche.':'')+' Cambia el filtro de arriba para ver los demás.':'No hay coches aquí. Pulsa <b>Nuevo coche</b> y después asígnale sus facturas de compra y de gastos.')+'</div>');
  $('#fc').value=fCar;$('#fc').onchange=e=>{fCar=e.target.value;render()};$('#nuevo').onclick=()=>editCoche(null);
  for(const b of document.querySelectorAll('.car'))b.onclick=()=>editCoche(S.coches.find(c=>c.id===b.dataset.id));
 }
@@ -313,16 +342,109 @@ async function saveFile(filename,blob){
 /* --- ajustes --- */
 function viewAjustes(){
  const a=A(),y=String(new Date().getFullYear()),y2=String(+y+1);
- $('#main').innerHTML='<div class="bar"><h2>Ajustes</h2></div><div style="display:grid;gap:16px;max-width:860px">'+
+ $('#main').innerHTML='<div class="bar"><h2>Ajustes</h2></div><div style="display:grid;gap:16px;max-width:860px">'+(CLOUD?'<div class="card" id="acct"></div>':'')+
  '<div class="card"><h3 style="font-size:18px">Datos de tu negocio</h3><p class="mut" style="margin:6px 0 0">Sirven para reconocer tus facturas al leerlas y salen en los justificantes de compra.</p>'+emisorForm(emisor())+'<div style="margin-top:12px"><button class="btn p" id="sv1">Guardar datos</button></div></div>'+
- '<div class="card"><h3 style="font-size:18px">Google Drive</h3><p class="mut" style="margin:6px 0 12px">Las facturas se guardan en tu Drive dentro de <b>Gestión Compraventa</b>, separadas en <i>Facturas emitidas</i> y <i>Facturas recibidas</i>, por año y trimestre. La carpeta solo la ves tú.</p><div id="drvst" class="msg">'+(mcp?(a.drive?.root?'Carpeta conectada. <a href="https://drive.google.com/drive/folders/'+encodeURIComponent(a.drive.root)+'" target="_blank" rel="noopener">Abrir en Drive</a>':'Aún no se ha creado la carpeta. Se creará sola al subir la primera factura, o pulsa el botón.'):'Google Drive no está disponible en esta vista.')+'</div>'+(mcp?'<button class="btn" id="drv">Comprobar y crear carpetas</button>':'')+'</div>'+
- '<div class="card"><h3 style="font-size:18px">Importar facturas y coches</h3><p class="mut" style="margin:6px 0 12px">Lee el inventario y las facturas de las carpetas EMITIDAS y RECIBIDAS de tu Drive (también las que te comparte el gestor). Revisas todo antes de guardar y las ya importadas se saltan, así que puedes repetirlo cada mes.</p><button class="btn p" id="imp"'+(mcp&&sample?'':' disabled')+'>Importar desde Drive</button></div>'+
- '<div class="card"><h3 style="font-size:18px">Copia de seguridad</h3><p class="mut" style="margin:6px 0 12px">Descarga en un archivo todos tus datos: datos del negocio, facturas y coches. Guárdalo en un lugar seguro. Con <b>Restaurar copia</b> lo cargas en este u otro dispositivo; los archivos de Drive no se incluyen, solo sus enlaces.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="bk_dl">Descargar copia completa</button><label class="btn" style="position:relative">Restaurar copia<input type="file" id="bk_up" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>'+(A().ultimaCopia?'<p class="note">Última copia descargada: '+fdate(A().ultimaCopia)+'</p>':'')+'</div>'+
- (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li><li>Si borras los datos del navegador o usas otro dispositivo, no los verás. Descarga la <b>copia completa</b> de vez en cuando y guárdala en un lugar seguro.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
+ (SA?'':'<div class="card"><h3 style="font-size:18px">Google Drive</h3><p class="mut" style="margin:6px 0 12px">Las facturas se guardan en tu Drive dentro de <b>Gestión Compraventa</b>, separadas en <i>Facturas emitidas</i> y <i>Facturas recibidas</i>, por año y trimestre. La carpeta solo la ves tú.</p><div id="drvst" class="msg">'+(mcp?(a.drive?.root?'Carpeta conectada. <a href="https://drive.google.com/drive/folders/'+encodeURIComponent(a.drive.root)+'" target="_blank" rel="noopener">Abrir en Drive</a>':'Aún no se ha creado la carpeta. Se creará sola al subir la primera factura, o pulsa el botón.'):'Google Drive no está disponible en esta vista.')+'</div>'+(mcp?'<button class="btn" id="drv">Comprobar y crear carpetas</button>':'')+'</div>'+
+ '<div class="card"><h3 style="font-size:18px">Importar facturas y coches</h3><p class="mut" style="margin:6px 0 12px">Lee el inventario y las facturas de las carpetas EMITIDAS y RECIBIDAS de tu Drive (también las que te comparte el gestor). Revisas todo antes de guardar y las ya importadas se saltan, así que puedes repetirlo cada mes.</p><button class="btn p" id="imp"'+(mcp&&sample?'':' disabled')+'>Importar desde Drive</button></div>')+
+ installCard()+'<div class="card"><h3 style="font-size:18px">Copia de seguridad</h3><p class="mut" style="margin:6px 0 12px">Descarga en un archivo todos tus datos: datos del negocio, facturas y coches. Guárdalo en un lugar seguro. Con <b>Restaurar copia</b> lo cargas en este u otro dispositivo; los archivos de Drive no se incluyen, solo sus enlaces.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="bk_dl">Descargar copia completa</button><label class="btn" style="position:relative">Restaurar copia<input type="file" id="bk_up" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>'+(A().ultimaCopia?'<p class="note">Última copia descargada: '+fdate(A().ultimaCopia)+'</p>':'')+'</div>'+
+ (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)">'+(CLOUD&&CLOUD.state.user?'<li>Tus datos están en tu cuenta en la nube y en este dispositivo. Al cambiar algo aquí se sube solo; sin conexión se guarda en el dispositivo y se sube al volver.</li><li>Cada cuenta solo puede ver sus propios datos.</li>':'<li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li>')+'<li>'+(CLOUD?'Sin cuenta, si':'Si')+' borras los datos del navegador o usas otro dispositivo, no los verás. Descarga la <b>copia completa</b> de vez en cuando y guárdala en un lugar seguro.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
  $('#sv1').onclick=async()=>{const e=readEmisor();if(!e.nombre||!e.nif)return toast('Pon al menos nombre y NIF',1);await saveAjustes({emisor:e});toast('Datos guardados')};
  if($('#imp'))$('#imp').onclick=importDrive;
+ if($('#inst'))$('#inst').onclick=installApp;
+ drawAcct();
  $('#bk_dl').onclick=backupDownload;$('#bk_up').onchange=e=>{const fl=e.target.files[0];e.target.value='';if(fl)backupRestore(fl)};
  if($('#drv'))$('#drv').onclick=async e=>{e.target.disabled=true;$('#drvst').textContent='Conectando con Drive…';try{await ensurePath(['Facturas emitidas',y]);await ensurePath(['Facturas recibidas',y]);toast('Carpetas listas en Drive');render()}catch(err){$('#drvst').className='msg e';$('#drvst').textContent=driveErr(err);e.target.disabled=false}};
+}
+
+/* ---------- cuenta y nube ---------- */
+const CLOUD=SA&&window.gcCloud&&window.gcCloud.available?window.gcCloud:null;
+let ac={step:'mail',mail:'',busy:false,msg:''};
+function ago(iso){if(!iso)return'nunca';const s=Math.round((Date.now()-new Date(iso))/1000);if(s<45)return'hace un momento';const m=Math.round(s/60);if(m<60)return'hace '+m+' min';const h=Math.round(m/60);if(h<24)return'hace '+h+(h===1?' hora':' horas');return fdate(iso.slice(0,10))}
+function cloudPill(st){
+ const el=$('#lock');if(!el)return;
+ if(!st||!st.user){el.innerHTML='💾 <span>Datos en este navegador</span>';el.title='';return}
+ const t={syncing:['⟳','Sincronizando…'],ok:['☁','Sincronizado'],offline:['⚠','Sin conexión'],error:['⚠','Error al sincronizar'],choice:['☁','Elige qué datos usar']}[st.status]||['☁','En la nube'];
+ el.innerHTML=t[0]+' <span>'+esc(t[1])+(st.pending&&st.status!=='syncing'?' · '+st.pending+' sin subir':'')+'</span>';el.title=st.user.email||'';
+}
+function drawAcct(){
+ const box=$('#acct');if(!box||!CLOUD)return;const st=CLOUD.state;
+ if($('#ac_mail'))ac.mail=$('#ac_mail').value;const keepCode=$('#ac_code')?$('#ac_code').value:'';const h='<h3 style="font-size:18px">Cuenta y nube</h3>';
+ const note=ac.msg?'<p class="msg'+(ac.err?' e':'')+'" style="margin:12px 0 0">'+esc(ac.msg)+'</p>':'';
+ if(st.user&&st.needsChoice){
+  box.innerHTML=h+'<p style="margin:8px 0 12px">Has entrado como <b>'+esc(st.user.email)+'</b>. Este dispositivo tiene <b>'+st.needsChoice.local+'</b> datos guardados y tu cuenta ya tiene <b>'+st.needsChoice.remote+'</b>. ¿Qué hacemos?</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="ac_merge">Juntar los dos</button><button class="btn" id="ac_cloud">Usar solo los de la cuenta</button></div><p class="note">«Usar solo los de la cuenta» quita de este dispositivo lo que no esté en la cuenta.</p>'+note;
+  $('#ac_merge').onclick=()=>acRun(()=>CLOUD.resolveChoice('merge'),'Datos juntados');
+  $('#ac_cloud').onclick=async()=>{if(await confirmBox('Se quitarán de este dispositivo los datos que no están en tu cuenta. ¿Seguir?','Usar los de la cuenta'))acRun(()=>CLOUD.resolveChoice('cloud'),'Datos de la cuenta cargados')};
+  return;
+ }
+ if(st.user){
+  const est={syncing:'Sincronizando…',ok:'Sincronizado '+ago(st.lastSync),offline:'Sin conexión. Los cambios se guardan aquí y se subirán al volver.',error:'No se pudo sincronizar: '+(st.error||'error desconocido'),choice:''}[st.status]||'';
+  box.innerHTML=h+'<p style="margin:8px 0 4px">Conectado como <b>'+esc(st.user.email)+'</b></p><p class="'+(st.status==='error'?'neg':'mut')+'" style="margin:0 0 12px">'+esc(est)+(st.pending?' · '+st.pending+(st.pending===1?' cambio sin subir':' cambios sin subir'):'')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="ac_sync"'+(st.status==='syncing'?' disabled':'')+'>Sincronizar ahora</button><button class="btn" id="ac_out">Cerrar sesión</button></div>'+note;
+  $('#ac_sync').onclick=()=>acRun(()=>CLOUD.syncNow(),'');
+  $('#ac_out').onclick=signOutFlow;
+  return;
+ }
+ if(ac.step==='code'){
+  box.innerHTML=h+'<p style="margin:8px 0 12px">Te hemos enviado un código de 6 cifras a <b>'+esc(ac.mail)+'</b>. Mira también en la carpeta de spam.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:0 1 200px">Código<input id="ac_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label><button class="btn p" id="ac_ok"'+(ac.busy?' disabled':'')+'>Entrar</button><button class="btn g" id="ac_back">Cambiar email</button></div>'+note;
+  const go=()=>{const c=$('#ac_code').value.replace(/\D/g,'');if(c.length!==6)return toast('El código tiene 6 cifras',1);acRun(()=>CLOUD.verifyCode(ac.mail,c),'Has entrado en tu cuenta',()=>{ac.step='mail'})};
+  $('#ac_code').value=keepCode;$('#ac_ok').onclick=go;$('#ac_code').onkeydown=e=>{if(e.key==='Enter')go()};$('#ac_code').focus();
+  $('#ac_back').onclick=()=>{ac={step:'mail',mail:ac.mail,busy:false,msg:''};drawAcct()};
+  return;
+ }
+ box.innerHTML=h+'<p class="mut" style="margin:6px 0 12px">Entra con tu email para guardar tus datos en la nube y tenerlos en el móvil, la tablet y el ordenador. Si aún no tienes cuenta, se crea sola. No hace falta contraseña: te enviamos un código.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1 1 240px">Email<input id="ac_mail" type="email" inputmode="email" autocomplete="email" value="'+esc(ac.mail)+'"></label><button class="btn p" id="ac_send"'+(ac.busy?' disabled':'')+'>Enviar código</button></div>'+note;
+ const send=()=>{const m=$('#ac_mail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return toast('Escribe un email válido',1);ac.mail=m;acRun(()=>CLOUD.sendCode(m),'',()=>{ac.step='code'})};
+ $('#ac_send').onclick=send;$('#ac_mail').onkeydown=e=>{if(e.key==='Enter')send()};
+}
+async function acRun(fn,okMsg,after){
+ ac.busy=true;ac.msg='';ac.err=false;drawAcct();
+ try{await fn();if(after)after();if(okMsg)toast(okMsg)}
+ catch(e){ac.msg=acErr(e);ac.err=true}
+ ac.busy=false;drawAcct();
+}
+function acErr(e){const m=String(e&&e.message||e);
+ if(/token has expired|invalid/i.test(m))return'El código no es correcto o ha caducado. Pide uno nuevo.';
+ if(/rate limit|security purposes|seconds/i.test(m))return'Has pedido demasiados códigos seguidos. Espera un minuto y vuelve a probar.';
+ if(/fetch|network|Failed/i.test(m))return'No hay conexión con la nube. Comprueba internet y vuelve a probar.';
+ return'No se pudo completar: '+m}
+async function signOutFlow(){
+ if(!await confirmBox('Al cerrar sesión se quitan tus datos de este dispositivo. Siguen guardados en tu cuenta y vuelven al entrar otra vez.','Cerrar sesión'))return;
+ let ok=await CLOUD.signOut(false);
+ if(!ok){if(!await confirmBox('Hay cambios que aún no se han subido a la nube (falta conexión). Si cierras sesión ahora se perderán. ¿Cerrar de todas formas?','Cerrar y perderlos'))return;await CLOUD.signOut(true)}
+ ac={step:'mail',mail:'',busy:false,msg:''};toast('Sesión cerrada');render();
+}
+if(CLOUD)CLOUD.subscribe(st=>{cloudPill(st);if($('#acct'))drawAcct()});
+
+/* ---------- app instalable ---------- */
+let installEv=null;
+const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installCard(){
+ if(!SA)return'';
+ const h='<div class="card"><h3 style="font-size:18px">Instalar en el móvil o la tablet</h3>';
+ if(isInstalled())return h+'<p class="mut" style="margin:6px 0 0">La app ya está instalada y funciona también sin conexión.</p></div>';
+ if(installEv)return h+'<p class="mut" style="margin:6px 0 12px">Añade la app a tu pantalla de inicio: se abre a pantalla completa, como cualquier otra app, y funciona sin conexión.</p><button class="btn p" id="inst">Instalar app</button></div>';
+ if(isIOS())return h+'<p class="mut" style="margin:6px 0 0">En iPhone y iPad, desde Safari:</p><ol class="steps"><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol></div>';
+ return h+'<p class="mut" style="margin:6px 0 0">Abre esta página en el móvil o la tablet con Chrome, Edge o Samsung Internet y pulsa <b>Instalar app</b> aquí, o en el menú del navegador elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>. En iPhone y iPad, usa Safari: Compartir → Añadir a pantalla de inicio.</p></div>';
+}
+async function installApp(){
+ if(!installEv)return;installEv.prompt();
+ try{const r=await installEv.userChoice;if(r.outcome==='accepted')toast('App instalada')}catch(_){}
+ installEv=null;render();
+}
+if(SA){
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(route()==='ajustes')render()});
+ addEventListener('appinstalled',()=>{installEv=null;if(route()==='ajustes')render()});
+ // Pide al navegador que no borre los datos de la app cuando falte espacio
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{});
+ if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  let reloading=false;
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+   const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;$('#upd').classList.add('on');$('#updb').onclick=()=>{$('#updb').disabled=true;w.postMessage('skipWaiting')}};
+   if(reg.waiting)ask(reg.waiting);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});
+   setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!$('#upd').classList.contains('on'))return;reloading=true;location.reload()});
+ }
 }
 
 /* ---------- copia de seguridad ---------- */
@@ -366,11 +488,11 @@ function editEmi(f0,preset){
  let file=null;const c=f.cliente||{};
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  openDlg(nuevo?'Añadir factura emitida':'Factura '+(f.num||''),
- '<div class="drop" id="e_drop">'+(f.driveId?'<p style="margin:0 0 10px">Archivo: <b>'+esc(f.driveName||'factura')+'</b> · <a href="https://drive.google.com/file/d/'+encodeURIComponent(f.driveId)+'/view" target="_blank" rel="noopener">Abrir en Drive</a></p>':'<p style="margin:0 0 10px"><b>Sube el PDF o una foto de la factura que hiciste con tu programa de facturación</b></p>')+'<label class="btn" style="display:inline-flex;color:var(--ink);position:relative">Elegir archivo<input type="file" id="e_file" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><p class="mut" id="e_st" style="margin:10px 0 0;font-size:14px">'+(nuevo?'Se leerá sola y rellenará los datos. Revísalos antes de guardar.':'')+'</p><div id="e_pv" style="margin-top:10px"></div></div>'+
- '<div class="g2">'+fi('e_num','Número de factura',f.num)+fi('e_fecha','Fecha',f.fecha,'type="date"')+'<label class="fm">Tipo<select id="e_tipo">'+Object.entries(TIPOS).map(([k,v])=>'<option value="'+k+'"'+(k===f.tipo?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="fm">Coche<select id="e_coche">'+cocheOpts(f.cocheId)+'</select></label></div><div id="e_warn"></div>'+
- '<div class="g2">'+fi('c_nombre','Cliente',c.nombre).replace('<label>','<label class="fm">')+fi('c_nif','NIF / NIE cliente',c.nif)+fi('e_info','Concepto (opcional)',f.info)+'</div>'+
+ '<div class="drop" id="e_drop">'+(f.driveId?'<p style="margin:0 0 10px">Archivo: <b>'+esc(f.driveName||'factura')+'</b> · <a href="https://drive.google.com/file/d/'+encodeURIComponent(f.driveId)+'/view" target="_blank" rel="noopener">Abrir en Drive</a></p>':'<p style="margin:0 0 10px"><b>'+(SA?'PDF o foto de la factura':'Sube el PDF o una foto de la factura que hiciste con tu programa de facturación')+'</b></p>')+'<label class="btn" style="display:inline-flex;color:var(--ink);position:relative">Elegir archivo<input type="file" id="e_file" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><p class="mut" id="e_st" style="margin:10px 0 0;font-size:14px">'+(SA?'Ábrelo para verlo mientras copias los datos. El archivo no se guarda en la app.':nuevo?'Se leerá sola y rellenará los datos. Revísalos antes de guardar.':'')+'</p><div id="e_pv" style="margin-top:10px"></div></div>'+
+ '<div class="g2">'+fi('e_num','Número de factura',f.num)+fi('e_fecha','Fecha',f.fecha,'type="date"')+fi('c_nombre','Cliente',c.nombre)+fi('c_nif','NIF / NIE cliente',c.nif)+'</div><div id="e_warn"></div>'+
+ '<div class="g2"><label class="fm">Tipo<select id="e_tipo">'+Object.entries(TIPOS).map(([k,v])=>'<option value="'+k+'"'+(k===f.tipo?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="fm">Coche<select id="e_coche">'+cocheOpts(f.cocheId)+'</select></label>'+fi('e_info','Concepto (opcional)',f.info).replace('<label>','<label class="fm">')+'</div>'+
  '<fieldset><legend>Importes</legend><div class="g2">'+fi('e_base','Base imponible',f.base,'inputmode="decimal"')+fi('e_pct','IVA %',f.ivaPct,'inputmode="decimal"')+fi('e_iva','Cuota IVA',f.iva,'inputmode="decimal"')+fi('e_tot','Total',f.total,'inputmode="decimal"')+'</div><p class="mut" id="e_rb" style="margin:0;font-size:14px"></p></fieldset>',
- (nuevo?'':'<button class="btn g" id="e_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+'<button class="btn" id="e_save">Guardar</button><button class="btn p" id="e_drive">Guardar y subir a Drive</button>');
+ (nuevo?'':'<button class="btn g" id="e_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+(SA?'<button class="btn p" id="e_save">Guardar</button>':'<button class="btn" id="e_save">Guardar</button><button class="btn p" id="e_drive">Guardar y subir a Drive</button>'));
  const v=id=>$(id).value,setv=(id,x)=>{$(id).value=typeof x==='number'?String(x).replace('.',','):String(x??'')};
  const isRebu=()=>v('#e_tipo')==='venta_rebu';
  const recalc=src=>{if(isRebu()){setv('#e_pct',0);setv('#e_iva',0);if(src==='tot')setv('#e_base',v('#e_tot'));else setv('#e_tot',v('#e_base'));$('#e_rb').textContent=REBU_TXT+': el IVA va incluido en el total y no se desglosa.';return}$('#e_rb').textContent='';const pct=num(v('#e_pct'));
@@ -382,7 +504,7 @@ function editEmi(f0,preset){
  $('#e_file').onchange=e=>take(e.target.files[0]);
  const drop=$('#e_drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');take(e.dataTransfer.files[0])};
  async function leerE(fl){
-  if(!sample){$('#e_st').textContent+='. La lectura automática no está disponible aquí; rellena los datos a mano.';return}
+  if(!sample){$('#e_st').textContent=SA?'Archivo abierto: '+fl.name+'. Copia los datos en el formulario.':$('#e_st').textContent+'. La lectura automática no está disponible aquí; rellena los datos a mano.';return}
   $('#e_st').textContent='Leyendo la factura…';
   try{
    let text='',img=null;if(fl.type==='application/pdf'||/\.pdf$/i.test(fl.name)){const p=await pdfToText(fl);text=p.text;if(text.replace(/\s/g,'').length<40)img=p.img}else img=fl;
@@ -406,7 +528,7 @@ function editEmi(f0,preset){
   return f;
  }
  $('#e_save').onclick=async()=>{if(!collect())return;await saveDoc('emitidas',f);toast('Factura guardada');closeDlg()};
- $('#e_drive').onclick=async e=>{
+ if($('#e_drive'))$('#e_drive').onclick=async e=>{
   const btn=e.currentTarget;if(!collect())return;if(!file&&!f.driveId)return toast('Elige primero el PDF o la foto de la factura',1);
   btn.disabled=true;btn.textContent='Guardando…';await saveDoc('emitidas',f);if(!file){toast('Guardada');return closeDlg()}
   if(!mcp){toast('Guardada, pero Drive no está disponible aquí',1);btn.disabled=false;btn.textContent='Guardar y subir a Drive';return}
@@ -432,8 +554,8 @@ function editJust(c,onSaved){
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  openDlg('Justificante de compra a particular',
  '<div class="msg">Documento de compra a un particular para '+esc(cocheLbl(c))+'. No es una factura: sirve de justificante de la compra. Es una plantilla orientativa; revísala con tu gestor.</div>'+
- '<fieldset><legend>Vendedor</legend><div class="g2">'+fi('j_nom','Nombre y apellidos',j.nombre)+fi('j_dni','DNI / NIE',j.dni)+fi('j_dir','Dirección',j.dir)+fi('j_cp','CP y ciudad',j.cp)+'</div></fieldset>'+
- '<fieldset><legend>Compra</legend><div class="g2">'+fi('j_fecha','Fecha',j.fecha,'type="date"')+fi('j_precio','Precio pagado (€)',j.precio,'inputmode="decimal"')+fi('j_pago','Forma de pago',j.pago)+fi('j_lugar','Lugar',j.lugar||emisor().ciudad||'')+'</div></fieldset>'+
+ '<fieldset><legend>Vendedor</legend><div class="g2">'+fi('j_nom','Nombre y apellidos',j.nombre).replace('<label>','<label class="fm">')+fi('j_dir','Dirección',j.dir).replace('<label>','<label class="fm">')+fi('j_dni','DNI / NIE',j.dni)+fi('j_cp','CP y ciudad',j.cp)+'</div></fieldset>'+
+ '<fieldset><legend>Compra</legend><div class="g2">'+fi('j_fecha','Fecha',j.fecha,'type="date"')+fi('j_precio','Precio pagado (€)',j.precio,'inputmode="decimal"')+fi('j_pago','Forma de pago',j.pago,'list="j_pagos"').replace('<label>','<label class="fm">')+fi('j_lugar','Lugar',j.lugar||emisor().ciudad||'').replace('<label>','<label class="fm">')+'<datalist id="j_pagos"><option>Transferencia bancaria</option><option>Efectivo</option><option>Bizum</option><option>Cheque</option></datalist>'+'</div></fieldset>'+
  '<div class="msg">Vehículo: <b>'+esc(c.modelo||'')+'</b> · Matrícula '+esc(c.matricula||'—')+' · Bastidor '+esc(c.vin||'—')+' · '+esc(c.km?Number(num(c.km)).toLocaleString('es-ES')+' km':'km sin indicar')+'</div>',
  '<button class="btn" id="j_pdf">Descargar PDF</button><button class="btn p" id="j_save">Guardar y apuntar la compra</button>');
  const read=()=>{Object.assign(j,{nombre:$('#j_nom').value.trim(),dni:$('#j_dni').value.trim(),dir:$('#j_dir').value.trim(),cp:$('#j_cp').value.trim(),fecha:$('#j_fecha').value,precio:r2(num($('#j_precio').value)),pago:$('#j_pago').value.trim(),lugar:$('#j_lugar').value.trim()});if(!j.nombre||!j.dni)return toast('Falta el nombre o el DNI del vendedor',1),null;if(!j.precio)return toast('Falta el precio',1),null;return j};
@@ -497,11 +619,11 @@ function editRec(r0){
  let file=null;
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  openDlg(nuevo?'Añadir factura recibida':'Factura de '+(r.proveedor||''),
- '<div class="drop" id="r_drop">'+(r.driveId?'<p style="margin:0 0 10px">Archivo en Drive: <b>'+esc(r.fileName||'factura')+'</b> · <a href="https://drive.google.com/file/d/'+encodeURIComponent(r.driveId)+'/view" target="_blank" rel="noopener">Abrir en Drive</a></p><p class="mut" style="margin:0 0 8px;font-size:14px">Si quieres cambiarlo, elige otro archivo:</p>':'<p style="margin:0 0 10px"><b>'+(nuevo?'Sube el PDF o una foto de la factura':'Esta factura no tiene archivo. Añade el PDF o una foto')+'</b></p>')+'<label class="btn" style="display:inline-flex;color:var(--ink);position:relative">Elegir archivo<input type="file" id="r_file" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><p class="mut" id="r_st" style="margin:10px 0 0;font-size:14px">'+(nuevo?'Se leerá sola y rellenará los datos. Revísalos antes de guardar.':'')+'</p><div id="r_pv" style="margin-top:10px"></div></div>'+
+ '<div class="drop" id="r_drop">'+(r.driveId?'<p style="margin:0 0 10px">Archivo en Drive: <b>'+esc(r.fileName||'factura')+'</b> · <a href="https://drive.google.com/file/d/'+encodeURIComponent(r.driveId)+'/view" target="_blank" rel="noopener">Abrir en Drive</a></p><p class="mut" style="margin:0 0 8px;font-size:14px">Si quieres cambiarlo, elige otro archivo:</p>':'<p style="margin:0 0 10px"><b>'+(SA?'PDF o foto de la factura':nuevo?'Sube el PDF o una foto de la factura':'Esta factura no tiene archivo. Añade el PDF o una foto')+'</b></p>')+'<label class="btn" style="display:inline-flex;color:var(--ink);position:relative">Elegir archivo<input type="file" id="r_file" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><p class="mut" id="r_st" style="margin:10px 0 0;font-size:14px">'+(SA?'Ábrelo para verlo mientras copias los datos. El archivo no se guarda en la app.':nuevo?'Se leerá sola y rellenará los datos. Revísalos antes de guardar.':'')+'</p><div id="r_pv" style="margin-top:10px"></div></div>'+
  '<div class="g2">'+fi('r_prov','Proveedor',r.proveedor)+fi('r_nif','NIF proveedor',r.nif)+fi('r_num','Nº factura',r.numero)+fi('r_fecha','Fecha',r.fecha,'type="date"')+'</div>'+
  '<div class="g2"><label class="fm">Categoría<select id="r_cat">'+CATS.map(c=>'<option'+(c===r.categoria?' selected':'')+'>'+c+'</option>').join('')+'</select></label><label class="fm">Coche<select id="r_coche">'+cocheOpts(r.cocheId)+'</select></label>'+fi('r_con','Concepto (opcional)',r.concepto).replace('<label>','<label class="fm">')+'</div>'+
  '<fieldset><legend>Importes</legend><div class="g2"><label class="fm">Régimen<select id="r_reg"><option value="general">IVA general</option><option value="rebu">REBU (sin IVA desglosado)</option><option value="exento">Exento / sin IVA</option></select></label>'+fi('r_base','Base imponible',r.base,'inputmode="decimal"')+fi('r_pct','IVA %',r.ivaPct,'inputmode="decimal"')+fi('r_iva','Cuota IVA',r.iva,'inputmode="decimal"')+fi('r_tot','Total',r.total,'inputmode="decimal"')+'</div><label class="chk"><input type="checkbox" id="r_ded"'+(r.deducible?' checked':'')+'> IVA deducible (factura a tu nombre, gasto del negocio)</label></fieldset>',
- (nuevo?'':'<button class="btn g" id="r_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+'<button class="btn" id="r_save">Guardar</button><button class="btn p" id="r_drive">Guardar y subir a Drive</button>');
+ (nuevo?'':'<button class="btn g" id="r_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+(SA?'<button class="btn p" id="r_save">Guardar</button>':'<button class="btn" id="r_save">Guardar</button><button class="btn p" id="r_drive">Guardar y subir a Drive</button>'));
  $('#r_reg').value=r.regimen||'general';
  const recalc=src=>{const reg=$('#r_reg').value;const pct=reg==='general'?num($('#r_pct').value):0;
   if(reg!=='general'){$('#r_pct').value=0;$('#r_iva').value=0;$('#r_ded').checked=false;if(src==='tot')$('#r_base').value=$('#r_tot').value;else $('#r_tot').value=$('#r_base').value;return}
@@ -517,6 +639,23 @@ function editRec(r0){
   $('#r_file').onchange=e=>take(e.target.files[0]);
   drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');take(e.dataTransfer.files[0])};
  }
+ async function leer(fl){
+  if(!sample){$('#r_st').textContent=SA?'Archivo abierto: '+fl.name+'. Copia los datos en el formulario.':$('#r_st').textContent+'. La lectura automática no está disponible aquí; rellena los datos a mano.';return}
+  $('#r_st').textContent='Leyendo la factura…';
+  try{
+   let text='',img=null;if(fl.type==='application/pdf'||/\.pdf$/i.test(fl.name)){const p=await pdfToText(fl);text=p.text;if(text.replace(/\s/g,'').length<40)img=p.img}else img=fl;
+   let lim=null;if(img){try{lim=await sample.limits()}catch(_){}}const opts={modelTier:'default'};if(img){if(!lim?.images)throw new Error('sin imágenes');opts.images=[img]}
+   const d=await sample.json(promptR()+' Añade también "matricula" y "bastidor" si aparece un vehículo.'+(text?'\n\nTEXTO DE LA FACTURA:\n'+text.slice(0,12000):''),opts);
+   if(!d||typeof d!=='object')throw new Error('sin datos');
+   const sv=(id,x)=>{$(id).value=typeof x==='number'?String(x).replace('.',','):String(x??'')};
+   if(d.proveedor)sv('#r_prov',d.proveedor);if(d.nif)sv('#r_nif',d.nif);if(d.numero)sv('#r_num',d.numero);if(/^\d{4}-\d{2}-\d{2}$/.test(d.fecha||''))$('#r_fecha').value=d.fecha;
+   if(CATS.includes(d.categoria))$('#r_cat').value=d.categoria;if(d.concepto)sv('#r_con',d.concepto);
+   const reg=['general','rebu','exento'].includes(d.regimen)?d.regimen:'general';$('#r_reg').value=reg;
+   sv('#r_base',num(d.base));sv('#r_pct',reg==='general'?num(d.ivaPct):0);sv('#r_iva',num(d.iva));sv('#r_tot',num(d.total));$('#r_ded').checked=reg==='general'&&num(d.iva)>0;if(reg!=='general')recalc('tot');
+   const mt=normP(d.matricula),vn=normP(d.bastidor);const car=S.coches.find(c=>(mt&&normP(c.matricula)===mt)||(vn.length>10&&normP(c.vin)===vn));if(car&&!$('#r_coche').value)$('#r_coche').value=car.id;
+   $('#r_st').textContent='Datos rellenados desde '+fl.name+'. Revísalos antes de guardar.';
+  }catch(e){$('#r_st').textContent='No se pudo leer automáticamente. Rellena los datos a mano.'}
+ }
  function collect(){
   Object.assign(r,{proveedor:$('#r_prov').value.trim(),nif:$('#r_nif').value.trim(),numero:$('#r_num').value.trim(),fecha:$('#r_fecha').value,categoria:$('#r_cat').value,cocheId:$('#r_coche').value||'',concepto:$('#r_con').value.trim(),regimen:$('#r_reg').value,base:r2(num($('#r_base').value)),ivaPct:num($('#r_pct').value),iva:r2(num($('#r_iva').value)),total:r2(num($('#r_tot').value)),deducible:$('#r_ded').checked});
   if(!r.proveedor)return toast('Falta el proveedor',1),null;if(!r.fecha)return toast('Falta la fecha',1),null;if(!r.total)return toast('Falta el total',1),null;
@@ -524,7 +663,7 @@ function editRec(r0){
   return r;
  }
  $('#r_save').onclick=async()=>{if(!collect())return;await saveDoc('recibidas',r);toast('Factura guardada');closeDlg()};
- $('#r_drive').onclick=async e=>{
+ if($('#r_drive'))$('#r_drive').onclick=async e=>{
   const btn=e.currentTarget;const stl=t=>{$('#r_st').textContent=t;$('#r_st').scrollIntoView({block:'center'})};
   if(!collect())return;
   if(!file&&!r.driveId)return toast('Elige primero el PDF o la foto de la factura',1);
@@ -554,7 +693,8 @@ function editCoche(c0){
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  const k=nuevo?null:coche(c);
  openDlg(nuevo?'Nuevo coche':cocheLbl(c),
- '<div class="g2">'+fi('k_mat','Matrícula',c.matricula,'style="text-transform:uppercase"')+fi('k_mod','Marca y modelo',c.modelo)+fi('k_anio','Año',c.anio,'inputmode="numeric"')+fi('k_km','Kilómetros',c.km,'inputmode="numeric"')+fi('k_vin','Bastidor (opcional)',c.vin)+fi('k_fc','Fecha de compra',c.fechaCompra,'type="date"')+'<label>Origen<select id="k_or">'+['AUTO1','Copart','Particular','Concesionario','Otro'].map(o=>'<option'+(o===c.origen?' selected':'')+'>'+o+'</option>').join('')+'</select></label><label>Estado<select id="k_est">'+['En taller','En venta','Reservado'].map(o=>'<option'+(o===c.estado?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'+fi('k_obj','Precio de venta objetivo',c.precioObjetivo,'inputmode="decimal"')+'</div>'+
+ '<fieldset><legend>Vehículo</legend><div class="g2">'+fi('k_mat','Matrícula',c.matricula,'style="text-transform:uppercase"')+fi('k_mod','Marca y modelo',c.modelo)+fi('k_anio','Año',c.anio,'inputmode="numeric"')+fi('k_km','Kilómetros',c.km,'inputmode="numeric"')+fi('k_vin','Bastidor (opcional)',c.vin).replace('<label>','<label class="fm">')+'</div></fieldset>'+
+ '<fieldset><legend>Compra y venta</legend><div class="g2">'+fi('k_fc','Fecha de compra',c.fechaCompra,'type="date"')+'<label>Origen<select id="k_or">'+['AUTO1','Copart','Particular','Concesionario','Otro'].map(o=>'<option'+(o===c.origen?' selected':'')+'>'+o+'</option>').join('')+'</select></label><label>Estado<select id="k_est">'+['En taller','En venta','Reservado'].map(o=>'<option'+(o===c.estado?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'+fi('k_obj','Precio objetivo de venta',c.precioObjetivo,'inputmode="decimal"')+'</div></fieldset>'+
  '<fieldset><legend>Gastos sin factura</legend><p class="mut" style="margin:0;font-size:14px">Para lo que pagaste sin factura (compra a particular, piezas en efectivo…). Las facturas recibidas asignadas a este coche se suman solas.</p><div id="k_ex"></div><div><button class="btn" id="k_add">+ Añadir gasto</button></div></fieldset>'+
  (k?'<div id="k_cu"></div>':''),
  (nuevo?'':'<button class="btn g" id="k_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+(nuevo?'':'<button class="btn" id="k_just">Justificante compra particular</button><button class="btn" id="k_vender">Añadir factura de venta</button>')+'<button class="btn p" id="k_save">Guardar</button>');
@@ -683,7 +823,7 @@ render();
  if(!myId){clearTimeout(to);return showErr('No se pudo identificar tu cuenta.')}
  let owner=false;try{owner=await user.isOwner()}catch(_){}
  if(!owner)$('#lock').textContent='🔒 Datos privados de tu cuenta';
- if(claude.standalone)$('#lock').innerHTML='💾 <span>Datos en este navegador</span>';
+ if(claude.standalone)cloudPill(CLOUD?CLOUD.state:null);
  clearTimeout(to);
  db.doc('data/users/'+myId+'/ajustes').onSnapshot(s=>{S.ajustes=s.exists?s.data():{};S.loaded.a=1;render()},e=>showErr('No se pudieron leer los ajustes: '+(e?.message||e)));
  sub('emitidas','emi');sub('recibidas','rec');sub('coches','coches');
