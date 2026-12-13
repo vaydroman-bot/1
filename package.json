@@ -1,0 +1,12 @@
+{
+  "name": "gestion-compraventa",
+  "private": true,
+  "description": "App web de gestión para compraventa de coches y talleres",
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
