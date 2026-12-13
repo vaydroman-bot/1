@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0d1222);--card:light-dark(#fff,#151c33);--ink:light-dark(#121a33,#e8ebf5);--mut:light-dark(#5b6480,#9aa3c0);--line:light-dark(#dfe3ec,#273055);--navy:#1b2a56;--nav2:light-dark(#1b2a56,#2c3f7c);--acc:#c8102e;--ok:#1f7a4d;--soft:light-dark(#eef1f8,#1c2542)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0d1222);--card:light-dark(#fff,#151c33);--ink:light-dark(#121a33,#e8ebf5);--mut:light-dark(#4a5372,#a9b1cc);--line:light-dark(#d2d7e3,#2e3860);--navy:#1b2a56;--nav2:light-dark(#1b2a56,#2c3f7c);--acc:#c8102e;--ok:#1f7a4d;--soft:light-dark(#eef1f8,#1c2542)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 h1,h2,h3{line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
@@ -54,16 +54,16 @@ header{background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top);pa
 .ht{flex:1}
 .ht h1{font-size:22px;font-weight:800}
 .ht p{margin:0;font-size:13px;opacity:.75}
-.lock{font-size:12px;font-weight:600;background:#ffffff1a;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.lock{font-size:12px;font-weight:600;background:#ffffff1f;border:1px solid #ffffff2e;padding:6px 10px;border-radius:99px;white-space:nowrap}
 nav{max-width:1240px;margin:0 auto;padding:10px 16px 0;display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#ffffffc0;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
+nav a{flex:none;color:#ffffffe0;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
-nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;shape-rendering:geometricPrecision;stroke-linecap:round;stroke-linejoin:round}
 nav .sh{display:none}
 @media(max-width:600px){
- nav{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:none;margin:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;background:var(--navy);box-shadow:0 -4px 16px #0003;overflow:hidden}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:none;margin:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;background:var(--navy);border-top:1px solid #ffffff1f;overflow:hidden}
  nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:12px;min-height:56px}
- nav a[aria-current=page]{background:#ffffff26;color:#fff}
+ nav a[aria-current=page]{background:#fff;color:var(--navy)}
  nav svg{display:block}nav .lg{display:none}nav .sh{display:block}
  body main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  body #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -80,7 +80,7 @@ nav .sh{display:none}
  <nav id="nav">
   <a href="#emitidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 17v-6m-3 3 3-3 3 3"/></svg><span class="lg">Facturas emitidas</span><span class="sh">Emitidas</span></a>
   <a href="#recibidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg><span class="lg">Facturas recibidas</span><span class="sh">Recibidas</span></a>
-  <a href="#coches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M3 12h18"/></svg><span class="lg">Coches</span><span class="sh">Coches</span></a>
+  <a href="#coches"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12.4) scale(1.12) translate(-12 -11.4)"><path vector-effect="non-scaling-stroke" d="M5 16H3.5a1 1 0 0 1-1-1v-2.6a1 1 0 0 1 .8-1l2.9-.6 2.5-3.3a2 2 0 0 1 1.6-.8h4.2a2 2 0 0 1 1.5.7l2.8 3.4 1.8.4a1 1 0 0 1 .8 1V15a1 1 0 0 1-1 1H19M9 16h6"/><path vector-effect="non-scaling-stroke" d="M6.2 11h12.6M12.5 6.7V11"/><circle vector-effect="non-scaling-stroke" cx="7" cy="16" r="2"/><circle vector-effect="non-scaling-stroke" cx="17" cy="16" r="2"/></g></svg><span class="lg">Coches</span><span class="sh">Coches</span></a>
   <a href="#resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span class="lg">Resumen</span><span class="sh">Resumen</span></a>
   <a href="#ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="lg">Ajustes</span><span class="sh">Ajustes</span></a>
  </nav>
