@@ -37,7 +37,7 @@ for (const [nombre, vp, mob] of [['movil', { width: 360, height: 760 }, true], [
   // Borramos todo y restauramos
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.includes('/lists/')) localStorage.removeItem(k); });
   await page.reload(); await page.goto(URL + '#ajustes');
-  await page.setInputFiles('#bk_up', f); await page.click('#cy'); await page.waitForTimeout(800);
+  await page.setInputFiles('#bk_up', f); await page.click('#cy'); await page.waitForTimeout(800); // sin datos actuales no hace copia previa
   const despues = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('gc:')).map(k => [k, localStorage.getItem(k)])));
   const dif = Object.keys({ ...antes, ...despues }).filter(k => JSON.stringify(JSON.parse(antes[k] || 'null')) !== JSON.stringify(JSON.parse(despues[k] || 'null')));
   out('Restauración: claves distintas entre original y restaurado =', dif.map(k => k.replace('gc:data/users/local/', '')), dif.map(k => [antes[k], despues[k]]));
@@ -48,14 +48,14 @@ for (const [nombre, vp, mob] of [['movil', { width: 360, height: 760 }, true], [
   // Copia con datos basura en los importes y fecha con HTML
   const mala = { ...copia, emitidas: [{ id: 'z1', num: 'X', fecha: '<img src=x onerror="window.__xss=1">', tipo: 'taller', total: 'mucho', base: 'abc', iva: null, cliente: {} }], recibidas: [], coches: [] };
   fs.writeFileSync('/tmp/mala.json', JSON.stringify(mala));
-  await page.setInputFiles('#bk_up', '/tmp/mala.json'); await page.click('#cy'); await page.waitForTimeout(500);
-  await page.goto(URL + '#emitidas');
-  out('Copia con campos inválidos aceptada; emitidas visibles =', await page.locator('tr[data-id]').count(), '(la fecha no es válida, la factura queda oculta)');
+  await page.setInputFiles('#bk_up', '/tmp/mala.json'); await page.waitForTimeout(300);
+  out('Copia con campos inválidos →', await page.locator('#toast').textContent());
   // Restaurar sin ajustes (copia antigua o incompleta)
   fs.writeFileSync('/tmp/sinaj.json', JSON.stringify({ app: 'gestion-compraventa', version: 1, emitidas: [], recibidas: [], coches: [] }));
-  await page.goto(URL + '#ajustes'); await page.setInputFiles('#bk_up', '/tmp/sinaj.json'); await page.click('#cy'); await page.waitForTimeout(500);
+  await page.goto(URL + '#ajustes'); await page.setInputFiles('#bk_up', '/tmp/sinaj.json'); await page.click('#cy');
+  const prev = await page.waitForEvent('download', { timeout: 3000 }).catch(() => null); await page.waitForTimeout(500);
   await page.goto(URL + '#emitidas'); await page.waitForTimeout(200);
-  out('Copia sin «ajustes» → la app pide de nuevo los datos del negocio:', (await page.locator('main h2').first().textContent()));
+  out('Copia sin «ajustes» → copia previa:', prev?.suggestedFilename(), '· pantalla:', (await page.locator('main h2').first().textContent()));
   await cerrar();
 }
 // XSS con fecha manipulada en una copia de seguridad

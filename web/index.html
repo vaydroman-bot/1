@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Gestión Compraventa</title>
 <meta name="claude:search" content="App de gestión para compraventas de coches y talleres, instalable en el móvil y la tablet. Registra facturas emitidas y recibidas subiendo el PDF o una foto, calcula el coste y el margen de cada coche, el IVA del margen REBU y un resumen trimestral, y genera justificantes de compra a particulares. No emite facturas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0d1222);--card:light-dark(#fff,#151c33);--ink:light-dark(#121a33,#e8ebf5);--mut:light-dark(#4a5372,#a9b1cc);--line:light-dark(#d2d7e3,#2e3860);--navy:#1b2a56;--nav2:light-dark(#1b2a56,#2c3f7c);--acc:#c8102e;--ok:#1f7a4d;--soft:light-dark(#eef1f8,#1c2542)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +42,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{const H=new Map();for(const c of document.querySelectorAll('.stack td:not([data-l])')){const t=c.closest('table');let h=H.get(t);if(!h){h=[];for(const x of t.rows[0].cells)for(let k=0;k<x.colSpan;k++)h.push(x.textContent);H.set(t,h)}let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=h[i]||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -95,7 +95,7 @@ main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
 .empty{padding:40px 16px;text-align:center;color:var(--mut)}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:16px}
 .kp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kp b{display:block;font-size:clamp(20px,5.4vw,26px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kp b{display:block;font-size:clamp(18px,2.6vw,26px);overflow-wrap:anywhere;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
 .kp span{font-size:13px;color:var(--mut)}
 .kp .hi{background:var(--nav2);color:#fff;border-color:var(--nav2)}.kp .hi span{color:#ffffffb0}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
@@ -123,7 +123,7 @@ main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
 .df{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 14px 14px;justify-content:flex-end}
 @media(max-width:600px){.df{display:grid;grid-template-columns:1fr}.df .btn.p{order:-1}.df .btn.g{order:99;margin:0!important}}
 label.btn{font-size:16px}
-#e_warn:empty,#e_warn:empty+*{margin-top:0}#e_warn:empty{display:none}
+#e_warn:empty,#r_warn:empty{display:none}
 .g2w{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 @media(max-width:600px){.g2>.fm{grid-column:1/-1}}
 @media(max-width:600px){.drop{padding:16px}.db{padding:14px 12px}fieldset{padding:10px 12px 14px}}
@@ -165,10 +165,16 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EURF=(()=>{try{return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'})}catch(_){return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'})}})();
 const eur=n=>{let t=EURF.format(+n||0);if(/^-?\d{4},/.test(t))t=t.replace(/^(-?\d)(\d{3})/,'$1.$2');return t};
-const num=v=>{if(typeof v==='number')return v;const s=String(v??'').trim().replace(/\s|€/g,'');if(!s)return 0;const t=s.includes(',')?s.replace(/\./g,'').replace(',','.'):s;const n=parseFloat(t);return isFinite(n)?n:0};
-const r2=n=>Math.round((+n||0)*100)/100;
+// Lee importes escritos a la española: 10.000 · 10.000,00 · 10000 · 10000.00 · 10 000 € · −500
+const num=v=>{if(typeof v==='number')return isFinite(v)?v:0;let s=String(v??'').trim().replace(/[\s\u00a0\u202f€]/g,'').replace(/[−–]/g,'-');if(!s)return 0;
+ if(s.includes(','))s=s.includes('.')&&s.lastIndexOf('.')>s.lastIndexOf(',')?s.replace(/,/g,''):s.replace(/\./g,'').replace(',','.');
+ else if(/^[-+]?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ const n=parseFloat(s);return isFinite(n)?n:0};
+// Redondeo a céntimos sin el error de la coma flotante (1,005 → 1,01)
+const r2=n=>{n=+n||0;const a=Math.round(Number((Math.abs(n)*100).toPrecision(15)))/100;return n<0?-a:a};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const okFecha=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const fdate=s=>{if(!s)return'';if(!okFecha(String(s).slice(0,10)))return esc(s);const[y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
 const qOf=s=>s?Math.floor((+s.slice(5,7)-1)/3)+1:0;
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
 const DRIVE='Google Drive';
@@ -176,7 +182,6 @@ const normP=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const TIPOS={taller:'Trabajo de taller',venta_iva:'Venta vehículo · IVA general',venta_rebu:'Venta vehículo · REBU'};
 const CATS=['Compra vehículo','Piezas y recambios','Pintura y materiales','Transporte','ITV, DGT y gestoría','Herramientas','Local y suministros','Seguros','Combustible','Publicidad','Otros'];
 const REBU_TXT='Régimen especial de los bienes usados';
-const DEFAULT_NEXT={};
 const SA=!!(window.claude&&window.claude.standalone);
 
 let db=null,user=null,mcp=null,sample=null,downloads=null,myId=null;
@@ -207,32 +212,80 @@ function calcEmi(f){
  return{base,ivas,iva:r2(iva),total:r2(base+iva)};
 }
 const costeRec=r=>r.deducible?num(r.base):num(r.total);
+const sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+const esCompraInv=x=>x.compra&&(x.inv||x.c==='Compra (según inventario)');
+// Índice de facturas por coche: se rehace solo cuando cambian las listas
+let IX=null;
+function ix(){
+ if(IX&&IX.rec===S.rec&&IX.emi===S.emi)return IX;
+ const r=new Map(),v=new Map();const add=(m,k,x)=>{let l=m.get(k);if(!l)m.set(k,l=[]);l.push(x)};
+ for(const x of S.rec)if(x.cocheId)add(r,x.cocheId,x);
+ for(const f of S.emi)if(f.cocheId&&f.tipo!=='taller')add(v,f.cocheId,f);
+ for(const l of v.values())l.sort((a,b)=>((a.fecha||'')+a.id).localeCompare((b.fecha||'')+b.id));
+ return IX={rec:S.rec,emi:S.emi,r,v,d:null};
+}
 function coche(c){
- const recs=S.rec.filter(r=>r.cocheId===c.id);
+ const X=ix(),recs=X.r.get(c.id)||[];
  const compraRec=recs.filter(r=>r.categoria==='Compra vehículo');
- const extras=c.extras||[];
- const compra=r2(compraRec.reduce((s,r)=>s+num(r.total),0)+extras.filter(x=>x.compra).reduce((s,x)=>s+num(x.imp),0));
- const compraCoste=r2(compraRec.reduce((s,r)=>s+costeRec(r),0)+extras.filter(x=>x.compra).reduce((s,x)=>s+num(x.imp),0));
- const gastos=r2(recs.filter(r=>r.categoria!=='Compra vehículo').reduce((s,r)=>s+costeRec(r),0)+extras.filter(x=>!x.compra).reduce((s,x)=>s+num(x.imp),0));
- const ventas=S.emi.filter(f=>f.cocheId===c.id&&f.tipo!=='taller');
- let venta=0,ivaRebu=0,rebu=false;
+ const extras=c.extras||[],exC=extras.filter(x=>x.compra);
+ const compra=r2(sum(compraRec,r=>num(r.total))+sum(exC,x=>num(x.imp)));
+ const compraCoste=r2(sum(compraRec,costeRec)+sum(exC,x=>num(x.imp)));
+ const gastos=r2(sum(recs.filter(r=>r.categoria!=='Compra vehículo'),costeRec)+sum(extras.filter(x=>!x.compra),x=>num(x.imp)));
+ const ventas=X.v.get(c.id)||[];
+ let venta=0,rebu=false;
  for(const f of ventas){const t=calcEmi(f);if(f.tipo==='venta_rebu'){rebu=true;venta+=t.total}else venta+=t.base}
  venta=r2(venta);
- if(rebu&&venta>compra)ivaRebu=r2((venta-compra)*21/121);
+ const nCompras=compraRec.length+exC.length;
+ // Sin compra registrada no se calcula el IVA del margen: se avisa (sinCompra)
+ const ivaRebu=rebu&&nCompras&&venta>compra?r2((venta-compra)*21/121):0;
+ const vendido=ventas.length>0&&venta>0;
  const invertido=r2(compraCoste+gastos);
- const benef=ventas.length?r2(venta-invertido-ivaRebu):null;
- const fv=ventas.map(f=>f.fecha).sort().pop()||'';
- const dias=c.fechaCompra?Math.max(0,Math.round(((fv?new Date(fv):new Date())-new Date(c.fechaCompra))/864e5)):null;
- return{recs,compra,compraCoste,gastos,invertido,venta,ivaRebu,benef,vendido:ventas.length>0,dias,ventas};
+ const benef=vendido?r2(venta-invertido-ivaRebu):null;
+ const fv=vendido?ventas.map(f=>f.fecha||'').sort().pop():'';
+ const dias=okFecha(c.fechaCompra)?Math.max(0,Math.round(((fv&&okFecha(fv)?new Date(fv+'T12:00'):new Date(today()+'T12:00'))-new Date(c.fechaCompra+'T12:00'))/864e5)):null;
+ return{recs,compra,compraCoste,gastos,invertido,venta,ivaRebu,benef,vendido,dias,ventas,fv,nCompras,
+  sinCompra:rebu&&!nCompras,compraIvaDed:compraRec.some(r=>r.deducible&&num(r.iva)>0),rebu};
 }
-function nextNum(year){
- const y=String(year);let mx=0;
- for(const f of S.emi){const m=/^(\d{4})-(\d+)$/.exec(f.num||'');if(m&&m[1]===y)mx=Math.max(mx,+m[2])}
- const set=num((A().next||{})[y])||DEFAULT_NEXT[y]||1;
- return y+'-'+String(Math.max(set,mx+1)).padStart(4,'0');
+// IVA del margen REBU que corresponde a cada factura de venta: el del coche se reparte
+// por orden de fecha, así varias ventas o una rectificativa cuadran con la ficha del coche.
+function rebuPorFactura(){
+ const X=ix();if(X.d&&X.dc===S.coches)return X.d;
+ const d=new Map();
+ for(const c of S.coches){const k=coche(c);if(!k.nCompras)continue;let cum=0,reb=false,prev=0;
+  for(const f of k.ventas){const t=calcEmi(f);if(f.tipo==='venta_rebu'){reb=true;cum+=t.total}else cum+=t.base;
+   const iv=reb&&cum>k.compra?r2((cum-k.compra)*21/121):0;if(f.tipo==='venta_rebu')d.set(f.id,r2(iv-prev));prev=iv}}
+ X.d=d;X.dc=S.coches;return d;
 }
 const cocheLbl=c=>[c.modelo,c.matricula].filter(Boolean).join(' · ');
 const cocheOpts=sel=>'<option value="">— Ninguno —</option>'+[...S.coches].sort((a,b)=>(b.fechaCompra||'').localeCompare(a.fechaCompra||'')).map(c=>'<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(cocheLbl(c))+'</option>').join('');
+
+// Número de factura normalizado para detectar repetidas: «2026-001» = «2026-0001» = « 2026-0001 »
+const normN=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'').replace(/\d+/g,d=>d.replace(/^0+(?=\d)/,''));
+// Trimestres que el usuario marcó como ya presentados (Ajustes)
+const qKey=s=>okFecha(s)?(+s.slice(0,4))*4+qOf(s):0;
+const cerrado=s=>{const p=A().presentado;if(!p||!okFecha(s))return false;const[y,q]=p.split('-T');return qKey(s)<=(+y)*4+(+q)};
+async function okPeriodo(...fechas){const f=fechas.filter(cerrado);if(!f.length)return true;const p=A().presentado.split('-T');
+ return confirmBox('Este cambio afecta al '+qOf(f[0])+'º trimestre de '+f[0].slice(0,4)+', que marcaste como ya presentado (hasta el '+p[1]+'º trimestre de '+p[0]+'). El resumen de ese trimestre cambiará y ya no coincidirá con lo declarado. ¿Seguir?','Sí, cambiarlo')}
+// Evita que una doble pulsación lance dos veces una acción que pide confirmación
+async function busy(btn,fn){if(!btn||btn.disabled)return;btn.disabled=true;try{await fn()}finally{if(btn.isConnected)btn.disabled=false}}
+async function checkEmi(f,f0){
+ if(!await okPeriodo(f.fecha,f0&&f0.fecha))return false;
+ if(f.tipo==='venta_rebu'){
+  const c=S.coches.find(c=>c.id===f.cocheId);
+  if(!c&&!await confirmBox('Esta venta REBU no tiene coche enlazado. Sin el coche y su compra no se puede calcular el IVA del margen y el resumen lo dará incompleto. ¿Guardar igualmente?','Guardar sin coche'))return false;
+  if(c){const k=coche(c);
+   if(!k.nCompras&&!await confirmBox('El coche '+cocheLbl(c)+' no tiene la compra registrada. Hasta que la apuntes, el IVA del margen REBU de esta venta no se calcula. ¿Guardar igualmente?','Guardar'))return false;
+   if(k.compraIvaDed&&!await confirmBox('La compra de '+cocheLbl(c)+' tiene IVA deducible. Normalmente un coche comprado con IVA deducible no se puede vender en REBU: consúltalo con tu gestor. ¿Guardar como REBU igualmente?','Guardar como REBU'))return false}
+ }
+ return true}
+async function checkRec(r,r0){
+ if(!await okPeriodo(r.fecha,r0&&r0.fecha))return false;
+ const dup=r.numero&&S.rec.find(x=>x.id!==r.id&&normN(x.numero)===normN(r.numero)&&(normP(x.nif)===normP(r.nif)||!r.nif&&String(x.proveedor||'').trim().toLowerCase()===String(r.proveedor||'').trim().toLowerCase()));
+ if(dup&&!await confirmBox('Ya tienes registrada la factura '+r.numero+' de '+(dup.proveedor||'este proveedor')+' ('+fdate(dup.fecha)+', '+eur(dup.total)+'). Si la guardas otra vez, su gasto y su IVA se contarán dos veces. ¿Guardarla igualmente?','Guardar repetida'))return false;
+ if(r.categoria==='Compra vehículo'&&r.cocheId){const c=S.coches.find(c=>c.id===r.cocheId);if(c){const k=coche(Object.assign({},c));const otras=k.recs.filter(x=>x.categoria==='Compra vehículo'&&x.id!==r.id).length+(c.extras||[]).filter(x=>x.compra&&!esCompraInv(x)).length;
+  if(otras&&!await confirmBox(cocheLbl(c)+' ya tiene una compra apuntada. Si es la misma compra, se contará dos veces. ¿Añadir esta también?','Añadir'))return false}}
+ if(r0&&r0.cocheId&&r0.categoria==='Compra vehículo'&&(r.cocheId!==r0.cocheId||r.categoria!=='Compra vehículo'||r.total!==r0.total)){const c=S.coches.find(c=>c.id===r0.cocheId);if(c&&coche(c).vendido&&!await confirmBox('Esta es la compra de '+cocheLbl(c)+', que ya está vendido. Cambiarla cambia su beneficio y el IVA del margen REBU de su venta. ¿Seguir?','Sí, cambiar'))return false}
+ return true}
 
 /* ---------- render ---------- */
 function route(){return(location.hash||'#emitidas').slice(1)}
@@ -270,9 +323,9 @@ function viewEmi(){
  const list=S.emi.filter(f=>inF(fEmi,f)).sort((a,b)=>(b.fecha+b.num).localeCompare(a.fecha+a.num));
  let tb=0,ti=0,tt=0;const rows=list.map(f=>{const t=calcEmi(f);tb+=t.base;ti+=t.iva;tt+=t.total;return'<tr class="rowa" data-id="'+esc(f.id)+'"><td><b>'+esc(f.num)+'</b></td><td>'+fdate(f.fecha)+'</td><td>'+esc(f.cliente?.nombre)+'</td><td><span class="pill'+(f.tipo==='venta_rebu'?' r':'')+'">'+esc(TIPOS[f.tipo])+'</span></td><td class="n">'+eur(t.base)+'</td><td class="n">'+eur(t.iva)+'</td><td class="n"><b>'+eur(t.total)+'</b></td>'+(SA?'':'<td>'+driveCell(f)+'</td>')+'</tr>'}).join('');
  $('#main').innerHTML='<div class="bar"><h2>Facturas emitidas</h2>'+filtBar(fEmi,S.emi,'fe')+'<button class="btn a" id="nueva">+ Añadir factura emitida</button></div>'+
- (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA repercutido</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total facturado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No hay facturas en este periodo. Pulsa <b>Añadir factura emitida</b> y sube el PDF o una foto de la factura que hiciste con tu programa de facturación.</div>');
+ (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA repercutido</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total facturado</span><b>'+eur(tt)+'</b></div></div><div class="card scroll"><table class="stack"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No hay facturas en este periodo. Pulsa <b>Añadir factura emitida</b> y sube el PDF o una foto de la factura que hiciste con tu programa de facturación.</div>');
  bindFilt(fEmi,'fe');$('#nueva').onclick=()=>editEmi(null);
- for(const tr of document.querySelectorAll('tr[data-id]'))tr.onclick=()=>editEmi(S.emi.find(f=>f.id===tr.dataset.id));
+ for(const tr of document.querySelectorAll('tr[data-id]')){tr.tabIndex=0;tr.onclick=()=>editEmi(S.emi.find(f=>f.id===tr.dataset.id));tr.onkeydown=e=>{if(e.key==='Enter')tr.onclick()}}
 }
 
 /* --- recibidas --- */
@@ -281,24 +334,29 @@ function viewRec(){
  const list=S.rec.filter(f=>inF(fRec,f)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
  let tb=0,ti=0,tt=0;const rows=list.map(r=>{tb+=num(r.base);if(r.deducible)ti+=num(r.iva);tt+=num(r.total);const c=S.coches.find(c=>c.id===r.cocheId);return'<tr class="rowa" data-id="'+esc(r.id)+'"><td>'+fdate(r.fecha)+'</td><td><b>'+esc(r.proveedor)+'</b><div class="mut" style="font-size:13px">'+esc(r.numero)+'</div></td><td>'+esc(r.categoria)+(r.regimen==='rebu'?' <span class="pill r">REBU</span>':'')+'</td><td>'+(c?esc(cocheLbl(c)):'<span class="mut">General</span>')+'</td><td class="n">'+eur(r.base)+'</td><td class="n">'+eur(r.iva)+'</td><td class="n"><b>'+eur(r.total)+'</b></td>'+(SA?'':'<td>'+driveCell(r)+'</td>')+'</tr>'}).join('');
  $('#main').innerHTML='<div class="bar"><h2>Facturas recibidas</h2>'+filtBar(fRec,S.rec,'fr')+'<button class="btn a" id="nueva">+ Añadir factura</button></div>'+
- (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA soportado deducible</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total pagado</span><b>'+eur(tt)+'</b></div></div><div class="card"><table class="stack"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th>Coche</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">Aún no hay facturas recibidas en este periodo. Pulsa <b>Añadir factura</b>, sube el PDF o una foto y se rellena sola.</div>');
+ (list.length?'<div class="kp"><div><span>Facturas</span><b>'+list.length+'</b></div><div><span>Base imponible</span><b>'+eur(tb)+'</b></div><div><span>IVA soportado deducible</span><b>'+eur(ti)+'</b></div><div class="hi"><span>Total pagado</span><b>'+eur(tt)+'</b></div></div><div class="card scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th>Coche</th><th class="n">Base</th><th class="n">IVA</th><th class="n">Total</th>'+(SA?'':'<th>Drive</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">Aún no hay facturas recibidas en este periodo. Pulsa <b>Añadir factura</b>, sube el PDF o una foto y se rellena sola.</div>');
  bindFilt(fRec,'fr');$('#nueva').onclick=()=>editRec(null);
- for(const tr of document.querySelectorAll('tr[data-id]'))tr.onclick=()=>editRec(S.rec.find(f=>f.id===tr.dataset.id));
+ for(const tr of document.querySelectorAll('tr[data-id]')){tr.tabIndex=0;tr.onclick=()=>editRec(S.rec.find(f=>f.id===tr.dataset.id));tr.onkeydown=e=>{if(e.key==='Enter')tr.onclick()}}
 }
 
 /* --- coches --- */
+function avisosCoche(k){const a=[];
+ if(k.nCompras>1)a.push('Tiene '+k.nCompras+' compras apuntadas: revisa que no esté repetida');
+ if(k.sinCompra)a.push('Falta la compra: el IVA del margen REBU no se ha calculado');
+ if(k.rebu&&k.compraIvaDed)a.push('Venta en REBU de un coche comprado con IVA deducible: consúltalo con tu gestor');
+ return a}
 let fCar='activos';
 function viewCoches(){
  const all=S.coches.map(c=>({c,k:coche(c)}));
  const list=all.filter(x=>fCar==='todos'||(fCar==='activos'?!x.k.vendido:x.k.vendido)).sort((a,b)=>(b.c.fechaCompra||'').localeCompare(a.c.fechaCompra||''));
  const stock=all.filter(x=>!x.k.vendido);const inv=stock.reduce((s,x)=>s+x.k.invertido,0);
- const vend=all.filter(x=>x.k.vendido&&(x.k.ventas[0]?.fecha||'').startsWith(String(new Date().getFullYear())));const ben=vend.reduce((s,x)=>s+(x.k.benef||0),0);
+ const vend=all.filter(x=>x.k.vendido&&(x.k.fv||'').startsWith(String(new Date().getFullYear())));const ben=vend.reduce((s,x)=>s+(x.k.benef||0),0);
  $('#main').innerHTML='<div class="bar"><h2>Coches</h2><select id="fc" style="width:auto"><option value="activos">En stock</option><option value="vendidos">Vendidos</option><option value="todos">Todos</option></select><button class="btn a" id="nuevo">+ Nuevo coche</button></div>'+
- '<div class="kp"><div><span>Coches en stock</span><b>'+stock.length+'</b></div><div><span>Dinero invertido en stock</span><b>'+eur(inv)+'</b></div><div><span>Vendidos este año</span><b>'+vend.length+'</b></div><div class="hi"><span>Beneficio este año</span><b>'+eur(ben)+'</b></div></div>'+
+ '<div class="kp"><div><span>Coches en stock</span><b>'+stock.length+'</b></div><div><span>Dinero invertido en stock</span><b>'+eur(inv)+'</b></div><div><span>Vendidos este año</span><b>'+vend.length+'</b></div><div class="hi"><span>Beneficio este año</span><b>'+eur(ben)+'</b></div></div><p class="note" style="margin:-6px 0 14px">Beneficio de los coches vendidos este año: venta − compra − gastos del coche − IVA del margen REBU. No incluye el taller ni los gastos generales; eso está en Resumen.</p>'+
  (list.length?'<div class="cars">'+list.map(({c,k})=>'<button class="car" data-id="'+esc(c.id)+'"><h3>'+esc(c.modelo||'Sin modelo')+'</h3><div class="cm"><span class="plate">'+esc(c.matricula||'—')+'</span>'+(k.vendido?'<span class="pill o">Vendido</span>':'<span class="pill">'+esc(c.estado||'En taller')+'</span>')+'</div>'+
  '<div class="cl"><span class="mut">Compra</span><span>'+eur(k.compraCoste)+'</span></div><div class="cl"><span class="mut">Reparación y gastos</span><span>'+eur(k.gastos)+'</span></div><div class="cl"><span class="mut">Total invertido</span><b>'+eur(k.invertido)+'</b></div>'+
  (k.vendido?'<div class="cl"><span class="mut">Venta</span><span>'+eur(k.venta)+'</span></div>'+(k.ivaRebu?'<div class="cl"><span class="mut">IVA del margen (REBU)</span><span>−'+eur(k.ivaRebu)+'</span></div>':'')+'<div class="cl t"><span>Beneficio</span><span class="'+(k.benef>=0?'pos':'neg')+'">'+eur(k.benef)+'</span></div>':(num(c.precioObjetivo)?'<div class="cl t"><span>Si vendes a '+eur(c.precioObjetivo)+'</span><span class="pos">'+eur(num(c.precioObjetivo)-k.invertido)+'</span></div>':''))+
- (k.dias!=null?'<div class="mut" style="font-size:13px;margin-top:6px">'+k.dias+' días '+(k.vendido?'hasta venderlo':'en stock')+'</div>':'')+'</button>').join('')+'</div>':'<div class="card empty">'+(all.length?(fCar==='activos'?'No tienes coches en stock.':fCar==='vendidos'?'Aún no has vendido ningún coche.':'')+' Cambia el filtro de arriba para ver los demás.':'No hay coches aquí. Pulsa <b>Nuevo coche</b> y después asígnale sus facturas de compra y de gastos.')+'</div>');
+ (k.dias!=null?'<div class="mut" style="font-size:13px;margin-top:6px">'+k.dias+' días '+(k.vendido?'hasta venderlo':'en stock')+'</div>':'')+avisosCoche(k).map(t=>'<div class="neg" style="font-size:13px;margin-top:6px">⚠ '+t+'</div>').join('')+'</button>').join('')+'</div>':'<div class="card empty">'+(all.length?(fCar==='activos'?'No tienes coches en stock.':fCar==='vendidos'?'Aún no has vendido ningún coche.':'')+' Cambia el filtro de arriba para ver los demás.':'No hay coches aquí. Pulsa <b>Nuevo coche</b> y después asígnale sus facturas de compra y de gastos.')+'</div>');
  $('#fc').value=fCar;$('#fc').onchange=e=>{fCar=e.target.value;render()};$('#nuevo').onclick=()=>editCoche(null);
  for(const b of document.querySelectorAll('.car'))b.onclick=()=>editCoche(S.coches.find(c=>c.id===b.dataset.id));
 }
@@ -306,37 +364,56 @@ function viewCoches(){
 /* --- resumen --- */
 let fRes={y:String(new Date().getFullYear()),q:String(qOf(today()))};
 function resumen(st){
- const E=S.emi.filter(f=>inF(st,f)),R=S.rec.filter(f=>inF(st,f));
- let baseG=0,ivaG=0,rebuV=0,rebuIva=0,taller=0;const porTipo={};
- for(const f of E){const t=calcEmi(f);if(f.tipo==='venta_rebu'){rebuV+=t.total;const c=S.coches.find(c=>c.id===f.cocheId);if(c){const k=coche(c);const m=t.total-k.compra;if(m>0)rebuIva+=m*21/121}}else{baseG+=t.base;ivaG+=t.iva}if(f.tipo==='taller')taller+=t.base}
+ const E=S.emi.filter(f=>inF(st,f)),R=S.rec.filter(f=>inF(st,f)),D=rebuPorFactura();
+ const ids=new Set(S.coches.map(c=>c.id));
+ let baseG=0,ivaG=0,rebuV=0,rebuIva=0,taller=0;const sinCoche=[],sinCompra=[];
+ for(const f of E){const t=calcEmi(f);
+  if(f.tipo==='venta_rebu'){rebuV+=t.total;rebuIva+=D.get(f.id)||0;
+   if(!f.cocheId||!ids.has(f.cocheId))sinCoche.push(f);else if(!D.has(f.id))sinCompra.push(f)}
+  else{baseG+=t.base;ivaG+=t.iva}if(f.tipo==='taller')taller+=t.base}
  let baseR=0,ivaR=0,noDed=0;for(const r of R){baseR+=num(r.base);if(r.deducible)ivaR+=num(r.iva);else noDed+=num(r.iva)}
- const ingresos=baseG+rebuV-rebuIva,gastos=R.reduce((s,r)=>s+costeRec(r),0);
- return{E,R,baseG:r2(baseG),ivaG:r2(ivaG),rebuV:r2(rebuV),rebuIva:r2(rebuIva),taller:r2(taller),baseR:r2(baseR),ivaR:r2(ivaR),ivaPagar:r2(ivaG+rebuIva-ivaR),ingresos:r2(ingresos),gastos:r2(gastos),res:r2(ingresos-gastos)};
+ // Compras a particulares y gastos sin factura: cuentan en la fecha de compra del coche (no tienen IVA)
+ let sinFac=0;for(const c of S.coches)if(inF(st,{fecha:c.fechaCompra}))for(const x of c.extras||[])sinFac+=num(x.imp);
+ const gastosFac=R.reduce((s,r)=>s+costeRec(r),0);
+ const ingresos=baseG+rebuV-rebuIva,gastos=gastosFac+sinFac;
+ const dobleCompra=S.coches.filter(c=>coche(c).nCompras>1);
+ const sinFecha=S.emi.concat(S.rec).filter(x=>!okFecha(x.fecha));
+ return{E,R,baseG:r2(baseG),ivaG:r2(ivaG),rebuV:r2(rebuV),rebuIva:r2(rebuIva),taller:r2(taller),baseR:r2(baseR),ivaR:r2(ivaR),ivaPagar:r2(ivaG+rebuIva-ivaR),ingresos:r2(ingresos),gastosFac:r2(gastosFac),sinFac:r2(sinFac),gastos:r2(gastos),res:r2(ingresos-gastos),inc:{sinCoche,sinCompra,dobleCompra,sinFecha}};
 }
 function viewRes(){
  const z=resumen(fRes);
  const bar=(l,v,mx,c)=>'<div style="display:grid;grid-template-columns:minmax(0,10em) 1fr auto;gap:10px;align-items:center;margin:8px 0"><span>'+l+'</span><div style="background:var(--soft);border-radius:6px;height:14px"><div style="width:'+(mx?Math.max(2,Math.abs(v)/mx*100):0)+'%;height:100%;background:'+c+';border-radius:6px"></div></div><b class="n">'+eur(v)+'</b></div>';
- const mx=Math.max(z.ingresos,z.gastos,1);
+ const mx=Math.max(z.ingresos,z.gastos,1);const I=z.inc,av=[];
+ const lst=l=>l.slice(0,5).map(f=>esc(f.num||f.numero||f.proveedor||'sin número')).join(', ')+(l.length>5?'…':'');
+ if(I.sinCoche.length)av.push(I.sinCoche.length+(I.sinCoche.length===1?' venta REBU sin coche enlazado':' ventas REBU sin coche enlazado')+' ('+lst(I.sinCoche)+'): su IVA del margen no está incluido.');
+ if(I.sinCompra.length)av.push(I.sinCompra.length+(I.sinCompra.length===1?' venta REBU de un coche sin compra registrada':' ventas REBU de coches sin compra registrada')+' ('+lst(I.sinCompra)+'): su IVA del margen no está incluido.');
+ if(I.dobleCompra.length)av.push(I.dobleCompra.length+(I.dobleCompra.length===1?' coche tiene':' coches tienen')+' más de una compra apuntada ('+I.dobleCompra.slice(0,5).map(c=>esc(cocheLbl(c))).join(', ')+'). Revisa que no esté repetida.');
+ if(I.sinFecha.length)av.push(I.sinFecha.length+(I.sinFecha.length===1?' factura no tiene':' facturas no tienen')+' una fecha válida y no sale en ningún periodo ('+lst(I.sinFecha)+').');
  $('#main').innerHTML='<div class="bar"><h2>Resumen</h2>'+filtBar(fRes,S.emi.concat(S.rec),'rs')+'<button class="btn" id="csv">Descargar Excel (CSV)</button></div>'+
+ (av.length?'<div class="msg e"><b>Revisa antes de usar estas cifras:</b><ul style="margin:6px 0 0;padding-left:20px">'+av.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'')+
  '<div class="kp"><div><span>Ingresos (sin IVA)</span><b>'+eur(z.ingresos)+'</b></div><div><span>Gastos</span><b>'+eur(z.gastos)+'</b></div><div><span>Resultado</span><b class="'+(z.res>=0?'pos':'neg')+'">'+eur(z.res)+'</b></div><div class="hi"><span>IVA a pagar (estimado)</span><b>'+eur(z.ivaPagar)+'</b></div></div>'+
- '<div class="g2w"><div class="card"><h3 style="font-size:18px;margin-bottom:6px">Ingresos y gastos</h3>'+bar('Ingresos',z.ingresos,mx,'var(--nav2)')+bar('Gastos',z.gastos,mx,'var(--acc)')+'<p class="note">Ingresos: bases con IVA general más las ventas REBU sin el IVA de su margen. Gastos: bases deducibles más el total de las que no lo son.</p></div>'+
- '<div class="card"><h3 style="font-size:18px;margin-bottom:10px">IVA del periodo</h3><table><tbody><tr><td>IVA repercutido (facturas con IVA)</td><td class="n">'+eur(z.ivaG)+'</td></tr><tr><td>IVA del margen REBU <span class="mut">('+eur(z.rebuV)+' vendidos)</span></td><td class="n">'+eur(z.rebuIva)+'</td></tr><tr><td>IVA soportado deducible</td><td class="n">−'+eur(z.ivaR)+'</td></tr><tr><td><b>Resultado</b></td><td class="n"><b>'+eur(z.ivaPagar)+'</b></td></tr></tbody></table><p class="note">Orientativo: tu gestor hace la liquidación oficial. El IVA REBU solo se calcula si la venta está enlazada a su coche con la compra registrada.</p></div></div>'+
+ '<div class="g2w"><div class="card"><h3 style="font-size:18px;margin-bottom:6px">Ingresos y gastos</h3>'+bar('Ingresos',z.ingresos,mx,'var(--nav2)')+bar('Gastos',z.gastos,mx,'var(--acc)')+(z.sinFac?'<p class="note" style="margin-top:4px">Gastos con factura '+eur(z.gastosFac)+' · compras a particulares y gastos sin factura '+eur(z.sinFac)+'</p>':'')+'<p class="note">Ingresos: bases con IVA general más las ventas REBU sin el IVA de su margen. Gastos: bases deducibles más el total de las que no lo son, y las compras y gastos sin factura de los coches comprados en el periodo (en su fecha de compra). Es un resultado por fechas de factura: un coche comprado en un periodo y vendido en otro resta en uno y suma en el otro. El beneficio de cada coche está en Coches.</p></div>'+
+ '<div class="card"><h3 style="font-size:18px;margin-bottom:10px">IVA del periodo</h3><table><tbody><tr><td>IVA repercutido (facturas con IVA)</td><td class="n">'+eur(z.ivaG)+'</td></tr><tr><td>IVA del margen REBU <span class="mut">('+eur(z.rebuV)+' vendidos)</span></td><td class="n">'+eur(z.rebuIva)+'</td></tr><tr><td>IVA soportado deducible</td><td class="n">−'+eur(z.ivaR)+'</td></tr><tr><td><b>Resultado</b></td><td class="n"><b>'+eur(z.ivaPagar)+'</b></td></tr></tbody></table><p class="note">Orientativo: tu gestor hace la liquidación oficial. El IVA REBU solo se calcula si la venta está enlazada a su coche con la compra registrada. Si un coche tiene varias facturas de venta o una rectificativa, el IVA de su margen se reparte entre ellas por fecha.</p></div></div>'+
  '<p class="note" style="margin-top:16px">'+z.E.length+(z.E.length===1?' factura emitida y ':' facturas emitidas y ')+z.R.length+(z.R.length===1?' recibida':' recibidas')+' en el periodo.</p>';
  bindFilt(fRes,'rs');$('#csv').onclick=()=>exportCSV(z);
 }
 async function exportCSV(z){
- const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',n=v=>r2(v).toFixed(2).replace('.',',');
- const L=['FACTURAS EMITIDAS','Número;Fecha;Cliente;NIF cliente;Tipo;Base;IVA;Total;Coche'];
- for(const f of z.E.sort((a,b)=>a.num.localeCompare(b.num))){const t=calcEmi(f);const c=S.coches.find(c=>c.id===f.cocheId);L.push([q(f.num),q(fdate(f.fecha)),q(f.cliente?.nombre),q(f.cliente?.nif),q(TIPOS[f.tipo]),n(t.base),n(t.iva),n(t.total),q(c?cocheLbl(c):'')].join(';'))}
- L.push('','FACTURAS RECIBIDAS','Fecha;Proveedor;NIF;Nº factura;Categoría;Régimen;Base;IVA;Total;IVA deducible;Coche');
- for(const r of z.R.sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''))){const c=S.coches.find(c=>c.id===r.cocheId);L.push([q(fdate(r.fecha)),q(r.proveedor),q(r.nif),q(r.numero),q(r.categoria),q(r.regimen),n(r.base),n(r.iva),n(r.total),r.deducible?'Sí':'No',q(c?cocheLbl(c):'')].join(';'))}
- L.push('','RESUMEN','Ingresos;'+n(z.ingresos),'Gastos;'+n(z.gastos),'Resultado;'+n(z.res),'IVA repercutido;'+n(z.ivaG),'IVA margen REBU;'+n(z.rebuIva),'IVA soportado deducible;'+n(z.ivaR),'IVA a pagar (estimado);'+n(z.ivaPagar));
- const name='RVY_'+fRes.y+(fRes.q!=='0'?'_T'+fRes.q:'')+'.csv';
- await saveFile(name,new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));
+ // Texto entre comillas; si empieza por = + - @ se antepone ' para que Excel no lo ejecute como fórmula
+ const q=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'},n=v=>r2(v).toFixed(2).replace('.',',');
+ const L=['FACTURAS EMITIDAS','Número;Fecha;Cliente;NIF cliente;Tipo;Base;IVA %;IVA;Total;IVA margen REBU;Coche'],D=rebuPorFactura();
+ for(const f of [...z.E].sort((a,b)=>String(a.num||'').localeCompare(String(b.num||'')))){const t=calcEmi(f);const c=S.coches.find(c=>c.id===f.cocheId);L.push([q(f.num),q(fdate(f.fecha)),q(f.cliente?.nombre),q(f.cliente?.nif),q(TIPOS[f.tipo]),n(t.base),q(Object.keys(t.ivas).join(' / ')),n(t.iva),n(t.total),f.tipo==='venta_rebu'?n(D.get(f.id)||0):'',q(c?cocheLbl(c):'')].join(';'))}
+ L.push('','FACTURAS RECIBIDAS','Fecha;Proveedor;NIF;Nº factura;Categoría;Régimen;Base;IVA %;IVA;Total;IVA deducible;Coche');
+ for(const r of [...z.R].sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''))){const c=S.coches.find(c=>c.id===r.cocheId);L.push([q(fdate(r.fecha)),q(r.proveedor),q(r.nif),q(r.numero),q(r.categoria),q(r.regimen),n(r.base),q(r.ivaPct??''),n(r.iva),n(r.total),r.deducible?'Sí':'No',q(c?cocheLbl(c):'')].join(';'))}
+ const sf=S.coches.filter(c=>inF(fRes,{fecha:c.fechaCompra})&&(c.extras||[]).length);
+ if(sf.length){L.push('','COMPRAS A PARTICULARES Y GASTOS SIN FACTURA (en la fecha de compra del coche)','Fecha compra;Coche;Concepto;Es la compra;Importe');for(const c of sf)for(const x of c.extras)L.push([q(fdate(c.fechaCompra)),q(cocheLbl(c)),q(x.c),x.compra?'Sí':'No',n(num(x.imp))].join(';'))}
+ L.push('','RESUMEN','Ingresos;'+n(z.ingresos),'Gastos con factura;'+n(z.gastosFac),'Compras y gastos sin factura;'+n(z.sinFac),'Gastos;'+n(z.gastos),'Resultado;'+n(z.res),'IVA repercutido;'+n(z.ivaG),'IVA margen REBU;'+n(z.rebuIva),'IVA soportado deducible;'+n(z.ivaR),'IVA a pagar (estimado);'+n(z.ivaPagar));
+ const I=z.inc,nI=I.sinCoche.length+I.sinCompra.length;if(nI)L.push('','AVISO;'+q(nI+' ventas REBU sin coche o sin compra registrada: su IVA del margen no está incluido'));
+ const name='Resumen_'+fRes.y+(fRes.q!=='0'?'_T'+fRes.q:'')+'.csv';
+ await saveFile(name,new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'}));
 }
 async function saveFile(filename,blob){
- if(!downloads)return toast('Las descargas no están disponibles aquí',1);
- try{await downloads.save({filename,data:blob});}catch(e){if(e?.code!=='cancelled'&&e?.code!=='declined')toast('No se pudo descargar: '+(e?.message||e),1)}
+ if(!downloads){toast('Las descargas no están disponibles aquí',1);return false}
+ try{await downloads.save({filename,data:blob});return true}catch(e){if(e?.code!=='cancelled'&&e?.code!=='declined')toast('No se pudo descargar: '+(e?.message||e),1);return false}
 }
 
 /* --- ajustes --- */
@@ -344,10 +421,12 @@ function viewAjustes(){
  const a=A(),y=String(new Date().getFullYear()),y2=String(+y+1);
  $('#main').innerHTML='<div class="bar"><h2>Ajustes</h2></div><div style="display:grid;gap:16px;max-width:860px">'+(CLOUD?'<div class="card" id="acct"></div>':'')+
  '<div class="card"><h3 style="font-size:18px">Datos de tu negocio</h3><p class="mut" style="margin:6px 0 0">Sirven para reconocer tus facturas al leerlas y salen en los justificantes de compra.</p>'+emisorForm(emisor())+'<div style="margin-top:12px"><button class="btn p" id="sv1">Guardar datos</button></div></div>'+
+ '<div class="card"><h3 style="font-size:18px">Trimestres ya presentados</h3><p class="mut" style="margin:6px 0 12px">Marca hasta qué trimestre has presentado ya el IVA. Si después cambias o borras algo de esos trimestres, la app te avisará antes, porque su resumen dejaría de coincidir con lo declarado.</p><label style="max-width:320px">Presentado hasta<select id="pres"><option value="">Ninguno</option>'+(()=>{const o=[];const yy=+y;for(let yr=yy;yr>=yy-3;yr--)for(let q=4;q>=1;q--)o.push(yr+'-T'+q);return o.map(k=>'<option value="'+k+'"'+(k===a.presentado?' selected':'')+'>'+k.split('-T')[1]+'º trimestre de '+k.split('-T')[0]+'</option>').join('')})()+'</select></label></div>'+
  (SA?'':'<div class="card"><h3 style="font-size:18px">Google Drive</h3><p class="mut" style="margin:6px 0 12px">Las facturas se guardan en tu Drive dentro de <b>Gestión Compraventa</b>, separadas en <i>Facturas emitidas</i> y <i>Facturas recibidas</i>, por año y trimestre. La carpeta solo la ves tú.</p><div id="drvst" class="msg">'+(mcp?(a.drive?.root?'Carpeta conectada. <a href="https://drive.google.com/drive/folders/'+encodeURIComponent(a.drive.root)+'" target="_blank" rel="noopener">Abrir en Drive</a>':'Aún no se ha creado la carpeta. Se creará sola al subir la primera factura, o pulsa el botón.'):'Google Drive no está disponible en esta vista.')+'</div>'+(mcp?'<button class="btn" id="drv">Comprobar y crear carpetas</button>':'')+'</div>'+
  '<div class="card"><h3 style="font-size:18px">Importar facturas y coches</h3><p class="mut" style="margin:6px 0 12px">Lee el inventario y las facturas de las carpetas EMITIDAS y RECIBIDAS de tu Drive (también las que te comparte el gestor). Revisas todo antes de guardar y las ya importadas se saltan, así que puedes repetirlo cada mes.</p><button class="btn p" id="imp"'+(mcp&&sample?'':' disabled')+'>Importar desde Drive</button></div>')+
  installCard()+'<div class="card"><h3 style="font-size:18px">Copia de seguridad</h3><p class="mut" style="margin:6px 0 12px">Descarga en un archivo todos tus datos: datos del negocio, facturas y coches. Guárdalo en un lugar seguro. Con <b>Restaurar copia</b> lo cargas en este u otro dispositivo; los archivos de Drive no se incluyen, solo sus enlaces.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="bk_dl">Descargar copia completa</button><label class="btn" style="position:relative">Restaurar copia<input type="file" id="bk_up" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>'+(A().ultimaCopia?'<p class="note">Última copia descargada: '+fdate(A().ultimaCopia)+'</p>':'')+'</div>'+
  (claude.standalone?'<div class="card"><h3 style="font-size:18px">Dónde se guardan tus datos</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)">'+(CLOUD&&CLOUD.state.user?'<li>Tus datos están en tu cuenta en la nube y en este dispositivo. Al cambiar algo aquí se sube solo; sin conexión se guarda en el dispositivo y se sube al volver.</li><li>Cada cuenta solo puede ver sus propios datos.</li>':'<li>Todo se guarda en este navegador, en este dispositivo. No se envía a ningún servidor.</li>')+'<li>'+(CLOUD?'Sin cuenta, si':'Si')+' borras los datos del navegador o usas otro dispositivo, no los verás. Descarga la <b>copia completa</b> de vez en cuando y guárdala en un lugar seguro.</li><li>Google Drive y la lectura automática de facturas solo funcionan abriendo la app desde claude.ai.</li></ul></div></div>':'')+(claude.standalone?'':'<div class="card"><h3 style="font-size:18px">Seguridad</h3><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>Tus datos se guardan en un espacio privado de tu cuenta: ni siquiera alguien con el enlace de esta página puede leerlos.</li><li>Si compartes esta página, cada persona ve solo sus propios datos, nunca los tuyos.</li><li>Drive se usa con tu propia cuenta y la carpeta no se comparte con nadie.</li><li>Las facturas que lees con la lectura automática las procesa Claude solo para rellenar el formulario.</li><li>Esta app no crea facturas: solo registra las que haces con tu programa de facturación.</li></ul></div></div>');
+ $('#pres').onchange=async e=>{await saveAjustes({presentado:e.target.value});toast(e.target.value?'Guardado: avisaré antes de cambiar esos trimestres':'Sin trimestres marcados')};
  $('#sv1').onclick=async()=>{const e=readEmisor();if(!e.nombre||!e.nif)return toast('Pon al menos nombre y NIF',1);await saveAjustes({emisor:e});toast('Datos guardados')};
  if($('#imp'))$('#imp').onclick=importDrive;
  if($('#inst'))$('#inst').onclick=installApp;
@@ -362,6 +441,7 @@ let ac={step:'mail',mail:'',busy:false,msg:''};
 function ago(iso){if(!iso)return'nunca';const s=Math.round((Date.now()-new Date(iso))/1000);if(s<45)return'hace un momento';const m=Math.round(s/60);if(m<60)return'hace '+m+' min';const h=Math.round(m/60);if(h<24)return'hace '+h+(h===1?' hora':' horas');return fdate(iso.slice(0,10))}
 function cloudPill(st){
  const el=$('#lock');if(!el)return;
+ if(st&&!st.user&&st.expired){el.innerHTML='⚠ <span>Sesión caducada'+(st.pending?' · '+st.pending+' sin subir':'')+'</span>';el.title='Vuelve a entrar en Ajustes → Cuenta y nube';return}
  if(!st||!st.user){el.innerHTML='💾 <span>Datos en este navegador</span>';el.title='';return}
  const t={syncing:['⟳','Sincronizando…'],ok:['☁','Sincronizado'],offline:['⚠','Sin conexión'],error:['⚠','Error al sincronizar'],choice:['☁','Elige qué datos usar']}[st.status]||['☁','En la nube'];
  el.innerHTML=t[0]+' <span>'+esc(t[1])+(st.pending&&st.status!=='syncing'?' · '+st.pending+' sin subir':'')+'</span>';el.title=st.user.email||'';
@@ -370,27 +450,37 @@ function drawAcct(){
  const box=$('#acct');if(!box||!CLOUD)return;const st=CLOUD.state;
  if($('#ac_mail'))ac.mail=$('#ac_mail').value;const keepCode=$('#ac_code')?$('#ac_code').value:'';const h='<h3 style="font-size:18px">Cuenta y nube</h3>';
  const note=ac.msg?'<p class="msg'+(ac.err?' e':'')+'" style="margin:12px 0 0">'+esc(ac.msg)+'</p>':'';
+ if(st.user&&st.needsChoice&&st.needsChoice.otraCuenta){const nc=st.needsChoice;
+  box.innerHTML=h+'<p style="margin:8px 0 12px">Has entrado como <b>'+esc(st.user.email)+'</b>, pero este dispositivo tiene <b>'+nc.local+'</b> datos de <b>'+esc(nc.otraCuenta)+'</b>'+(nc.pendientes?', con <b>'+nc.pendientes+'</b> cambios que aún no se han subido a esa cuenta':'')+'. Los datos de dos cuentas no se juntan.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="ac_cancel">Salir y volver a '+esc(nc.otraCuenta)+'</button><button class="btn a" id="ac_cloud">Descargar copia y usar '+esc(st.user.email)+'</button></div><p class="note">'+(nc.pendientes?'Para no perder esos cambios, sal y entra con '+esc(nc.otraCuenta)+': se subirán solos. ':'')+'«Descargar copia y usar…» guarda primero una copia de lo que hay en el dispositivo y después lo vacía.</p>'+note;
+  $('#ac_cancel').onclick=()=>acRun(()=>CLOUD.cancelChoice(),'Sesión cerrada; los datos del dispositivo siguen aquí');
+  $('#ac_cloud').onclick=async()=>{if(nc.pendientes&&!await confirmBox('Los '+nc.pendientes+' cambios sin subir de '+nc.otraCuenta+' solo quedarán en la copia que se va a descargar. ¿Seguir?','Seguir'))return;if(!await backupDownload('Copia_'+String(nc.otraCuenta).replace(/[^\w.@-]/g,'_')+'_'))return toast('No se pudo descargar la copia: no se ha vaciado nada',1);acRun(()=>CLOUD.resolveChoice('cloud'),'Datos de la cuenta cargados')};
+  return;
+ }
  if(st.user&&st.needsChoice){
   box.innerHTML=h+'<p style="margin:8px 0 12px">Has entrado como <b>'+esc(st.user.email)+'</b>. Este dispositivo tiene <b>'+st.needsChoice.local+'</b> datos guardados y tu cuenta ya tiene <b>'+st.needsChoice.remote+'</b>. ¿Qué hacemos?</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="ac_merge">Juntar los dos</button><button class="btn" id="ac_cloud">Usar solo los de la cuenta</button></div><p class="note">«Usar solo los de la cuenta» quita de este dispositivo lo que no esté en la cuenta.</p>'+note;
   $('#ac_merge').onclick=()=>acRun(()=>CLOUD.resolveChoice('merge'),'Datos juntados');
-  $('#ac_cloud').onclick=async()=>{if(await confirmBox('Se quitarán de este dispositivo los datos que no están en tu cuenta. ¿Seguir?','Usar los de la cuenta'))acRun(()=>CLOUD.resolveChoice('cloud'),'Datos de la cuenta cargados')};
+  $('#ac_cloud').onclick=async()=>{if(!await confirmBox('Se quitarán de este dispositivo los datos que no están en tu cuenta. Antes se descargará una copia de lo que hay aquí. ¿Seguir?','Usar los de la cuenta'))return;if(!await backupDownload('Copia_antes_de_usar_la_cuenta_'))return toast('No se pudo descargar la copia: no se ha quitado nada',1);acRun(()=>CLOUD.resolveChoice('cloud'),'Datos de la cuenta cargados')};
   return;
  }
  if(st.user){
   const est={syncing:'Sincronizando…',ok:'Sincronizado '+ago(st.lastSync),offline:'Sin conexión. Los cambios se guardan aquí y se subirán al volver.',error:'No se pudo sincronizar: '+(st.error||'error desconocido'),choice:''}[st.status]||'';
-  box.innerHTML=h+'<p style="margin:8px 0 4px">Conectado como <b>'+esc(st.user.email)+'</b></p><p class="'+(st.status==='error'?'neg':'mut')+'" style="margin:0 0 12px">'+esc(est)+(st.pending?' · '+st.pending+(st.pending===1?' cambio sin subir':' cambios sin subir'):'')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="ac_sync"'+(st.status==='syncing'?' disabled':'')+'>Sincronizar ahora</button><button class="btn" id="ac_out">Cerrar sesión</button></div>'+note;
+  box.innerHTML=h+'<p style="margin:8px 0 4px">Conectado como <b>'+esc(st.user.email)+'</b></p><p class="'+(st.status==='error'?'neg':'mut')+'" style="margin:0 0 12px">'+esc(est)+(st.pending?' · '+st.pending+(st.pending===1?' cambio sin subir':' cambios sin subir'):'')+'</p>'+(st.conflicts?'<div class="msg e" style="margin:0 0 12px">'+st.conflicts+(st.conflicts===1?' cambio de este dispositivo chocó':' cambios de este dispositivo chocaron')+' con otro hecho en otro dispositivo. Se ha quedado la versión de la nube; la de aquí está guardada. <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="ac_cdl">Descargar mis versiones</button><button class="btn g" id="ac_cok">Ya lo he revisado</button></div></div>':'')+'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="ac_sync"'+(st.status==='syncing'?' disabled':'')+'>Sincronizar ahora</button><button class="btn" id="ac_out">Cerrar sesión</button></div>'+note;
+  if($('#ac_cdl'))$('#ac_cdl').onclick=()=>saveFile('Conflictos_'+today()+'.json',new Blob([JSON.stringify(CLOUD.conflictos(),null,1)],{type:'application/json'}));
+  if($('#ac_cok'))$('#ac_cok').onclick=async()=>{if(await confirmBox('¿Borrar las versiones guardadas de este dispositivo? Descárgalas antes si las necesitas.','Borrar'))CLOUD.clearConflicts()};
   $('#ac_sync').onclick=()=>acRun(()=>CLOUD.syncNow(),'');
   $('#ac_out').onclick=signOutFlow;
   return;
  }
+ const exp=st.expired&&!st.user?'<p class="msg e" style="margin:8px 0 0">Tu sesión con <b>'+esc(st.expired.email||'tu cuenta')+'</b> ha caducado. Vuelve a entrar con el mismo email'+(st.pending?' para subir los '+st.pending+' cambios pendientes':'')+'.</p>':'';
  if(ac.step==='code'){
-  box.innerHTML=h+'<p style="margin:8px 0 12px">Te hemos enviado un código de 6 cifras a <b>'+esc(ac.mail)+'</b>. Mira también en la carpeta de spam.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:0 1 200px">Código<input id="ac_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label><button class="btn p" id="ac_ok"'+(ac.busy?' disabled':'')+'>Entrar</button><button class="btn g" id="ac_back">Cambiar email</button></div>'+note;
+  box.innerHTML=h+'<p style="margin:8px 0 12px">Te hemos enviado un código de 6 cifras a <b>'+esc(ac.mail)+'</b>. Mira también en la carpeta de spam.</p>'+exp+'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:0 1 200px">Código<input id="ac_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label><button class="btn p" id="ac_ok"'+(ac.busy?' disabled':'')+'>Entrar</button><button class="btn g" id="ac_back">Cambiar email</button></div>'+note;
   const go=()=>{const c=$('#ac_code').value.replace(/\D/g,'');if(c.length!==6)return toast('El código tiene 6 cifras',1);acRun(()=>CLOUD.verifyCode(ac.mail,c),'Has entrado en tu cuenta',()=>{ac.step='mail'})};
   $('#ac_code').value=keepCode;$('#ac_ok').onclick=go;$('#ac_code').onkeydown=e=>{if(e.key==='Enter')go()};$('#ac_code').focus();
   $('#ac_back').onclick=()=>{ac={step:'mail',mail:ac.mail,busy:false,msg:''};drawAcct()};
   return;
  }
- box.innerHTML=h+'<p class="mut" style="margin:6px 0 12px">Entra con tu email para guardar tus datos en la nube y tenerlos en el móvil, la tablet y el ordenador. Si aún no tienes cuenta, se crea sola. No hace falta contraseña: te enviamos un código.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1 1 240px">Email<input id="ac_mail" type="email" inputmode="email" autocomplete="email" value="'+esc(ac.mail)+'"></label><button class="btn p" id="ac_send"'+(ac.busy?' disabled':'')+'>Enviar código</button></div>'+note;
+ box.innerHTML=h+'<p class="mut" style="margin:6px 0 12px">Entra con tu email para guardar tus datos en la nube y tenerlos en el móvil, la tablet y el ordenador. Si aún no tienes cuenta, se crea sola. No hace falta contraseña: te enviamos un código.</p>'+exp+'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1 1 240px">Email<input id="ac_mail" type="email" inputmode="email" autocomplete="email" value="'+esc(ac.mail)+'"></label><button class="btn p" id="ac_send"'+(ac.busy?' disabled':'')+'>Enviar código</button></div>'+note;
+ if(st.expired&&!ac.mail&&st.expired.email)$('#ac_mail').value=st.expired.email;
  const send=()=>{const m=$('#ac_mail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return toast('Escribe un email válido',1);ac.mail=m;acRun(()=>CLOUD.sendCode(m),'',()=>{ac.step='code'})};
  $('#ac_send').onclick=send;$('#ac_mail').onkeydown=e=>{if(e.key==='Enter')send()};
 }
@@ -408,13 +498,13 @@ function acErr(e){const m=String(e&&e.message||e);
 async function signOutFlow(){
  if(!await confirmBox('Al cerrar sesión se quitan tus datos de este dispositivo. Siguen guardados en tu cuenta y vuelven al entrar otra vez.','Cerrar sesión'))return;
  let ok=await CLOUD.signOut(false);
- if(!ok){if(!await confirmBox('Hay cambios que aún no se han subido a la nube (falta conexión). Si cierras sesión ahora se perderán. ¿Cerrar de todas formas?','Cerrar y perderlos'))return;await CLOUD.signOut(true)}
+ if(!ok){if(!await confirmBox('Hay cambios que aún no se han subido a la nube (falta conexión). Si cierras sesión ahora solo quedarán en la copia que se va a descargar. ¿Cerrar de todas formas?','Descargar copia y cerrar'))return;if(!await backupDownload('Copia_antes_de_cerrar_sesion_'))return toast('No se pudo descargar la copia: no se ha cerrado la sesión',1);await CLOUD.signOut(true)}
  ac={step:'mail',mail:'',busy:false,msg:''};toast('Sesión cerrada');render();
 }
 if(CLOUD)CLOUD.subscribe(st=>{cloudPill(st);if($('#acct'))drawAcct()});
 
 /* ---------- app instalable ---------- */
-let installEv=null;
+let installEv=null,IMP=null;
 const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installCard(){
@@ -422,7 +512,7 @@ function installCard(){
  const h='<div class="card"><h3 style="font-size:18px">Instalar en el móvil o la tablet</h3>';
  if(isInstalled())return h+'<p class="mut" style="margin:6px 0 0">La app ya está instalada y funciona también sin conexión.</p></div>';
  if(installEv)return h+'<p class="mut" style="margin:6px 0 12px">Añade la app a tu pantalla de inicio: se abre a pantalla completa, como cualquier otra app, y funciona sin conexión.</p><button class="btn p" id="inst">Instalar app</button></div>';
- if(isIOS())return h+'<p class="mut" style="margin:6px 0 0">En iPhone y iPad, desde Safari:</p><ol class="steps"><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol></div>';
+ if(isIOS())return h+'<p class="mut" style="margin:6px 0 0">En iPhone y iPad, desde Safari:</p><ol class="steps"><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol><p class="msg e" style="margin:12px 0 0">Instálala antes de empezar a registrar datos. Sin instalar, Safari puede borrar los datos si pasas 7 días sin abrir la app, y la app instalada no ve los datos guardados en Safari (para pasarlos, usa la copia de seguridad).</p></div>';
  return h+'<p class="mut" style="margin:6px 0 0">Abre esta página en el móvil o la tablet con Chrome, Edge o Samsung Internet y pulsa <b>Instalar app</b> aquí, o en el menú del navegador elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>. En iPhone y iPad, usa Safari: Compartir → Añadir a pantalla de inicio.</p></div>';
 }
 async function installApp(){
@@ -449,12 +539,20 @@ if(SA){
 
 /* ---------- copia de seguridad ---------- */
 const BK_APP='gestion-compraventa',BK_VER=1;
-async function backupDownload(){
+async function backupDownload(pref){
  const strip=o=>JSON.parse(JSON.stringify(o));
  const aj=strip(A());delete aj.ultimaCopia;
  const data={app:BK_APP,version:BK_VER,creada:new Date().toISOString(),ajustes:aj,emitidas:strip(S.emi),recibidas:strip(S.rec),coches:strip(S.coches)};
- await saveFile('Copia_GestionCompraventa_'+today()+'.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
- await saveAjustes({ultimaCopia:today()});render();
+ const ok=await saveFile((pref||'Copia_GestionCompraventa_')+today()+'.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ if(ok&&!pref){await saveAjustes({ultimaCopia:today()});render()}
+ return ok;
+}
+// Comprueba una copia antes de restaurarla: devuelve los problemas encontrados
+function validarCopia(L){
+ const malos=[],imp=v=>v==null||v===''||typeof v==='number'&&isFinite(v)||typeof v==='string'&&/^[-+−]?[\d.,\s€]*$/.test(v);
+ for(const k of['emitidas','recibidas'])for(const x of L[k])if(x.fecha&&!okFecha(x.fecha)||!imp(x.base)||!imp(x.iva)||!imp(x.total))malos.push((k==='emitidas'?'emitida ':'recibida ')+(x.num||x.numero||x.id));
+ for(const c of L.coches)if(c.fechaCompra&&!okFecha(c.fechaCompra)||(c.extras&&!Array.isArray(c.extras)))malos.push('coche '+(c.matricula||c.id));
+ return malos;
 }
 async function backupRestore(fl){
  let d;try{d=JSON.parse(await fl.text())}catch(_){return toast('El archivo no es una copia válida',1)}
@@ -462,22 +560,44 @@ async function backupRestore(fl){
  if(+d.version>BK_VER)return toast('La copia es de una versión más nueva de la app',1);
  const ok=it=>it&&typeof it==='object'&&typeof it.id==='string'&&it.id&&!it.id.includes('/');
  const L={emitidas:d.emitidas.filter(ok),recibidas:d.recibidas.filter(ok),coches:d.coches.filter(ok)};
+ const malos=validarCopia(L);
+ if(malos.length)return toast('La copia tiene '+malos.length+' registros con fechas o importes no válidos ('+malos.slice(0,3).join(', ')+(malos.length>3?'…':'')+'). No se ha restaurado nada.',1);
  const fecha=d.creada?fdate(String(d.creada).slice(0,10)):'fecha desconocida';
- if(!await confirmBox('Restaurar la copia del '+fecha+' ('+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas, '+L.coches.length+' coches). Se sustituyen TODOS los datos actuales de la app. ¿Seguir?','Restaurar'))return;
+ const nube=CLOUD&&CLOUD.state.user;
+ if(!await confirmBox('Restaurar la copia del '+fecha+' ('+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas, '+L.coches.length+' coches). Se sustituyen TODOS los datos actuales de la app'+(nube?' y de tu cuenta en la nube: también desaparecerá de tus otros dispositivos lo que no esté en la copia':'')+'. Antes se descargará una copia de lo que tienes ahora. ¿Seguir?','Restaurar'))return;
+ if((S.emi.length||S.rec.length||S.coches.length)&&!await backupDownload('Copia_antes_de_restaurar_'))return toast('No se pudo descargar la copia previa: no se ha restaurado nada.',1);
  toast('Restaurando…');
  const cur={emitidas:S.emi,recibidas:S.rec,coches:S.coches};
- for(const k in L){const keep=new Set(L[k].map(x=>x.id));for(const x of cur[k])if(!keep.has(x.id))await delDoc(k,x.id);for(const x of L[k])await saveDoc(k,x)}
- const prev=A().ultimaCopia||'';const aj=Object.assign({},d.ajustes||{});delete aj.ultimaCopia;if(prev)aj.ultimaCopia=prev;S.ajustes={};await saveAjustes(aj);
- toast('Copia restaurada: '+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas y '+L.coches.length+' coches');render();
+ // Primero se guardan los de la copia y después se quitan los sobrantes: si algo falla a mitad no se pierde lo que había
+ for(const k in L)for(const x of L[k])await saveDoc(k,x);
+ for(const k in L){const keep=new Set(L[k].map(x=>x.id));for(const x of cur[k])if(!keep.has(x.id))await delDoc(k,x.id)}
+ const prev=A().ultimaCopia||'';
+ if(d.ajustes&&typeof d.ajustes==='object'&&d.ajustes.emisor){const aj=Object.assign({},d.ajustes);delete aj.ultimaCopia;if(prev)aj.ultimaCopia=prev;S.ajustes={};await saveAjustes(aj)}
+ toast('Copia restaurada: '+L.emitidas.length+' emitidas, '+L.recibidas.length+' recibidas y '+L.coches.length+' coches'+(d.ajustes&&d.ajustes.emisor?'':'. Se mantienen los datos del negocio actuales.'));render();
 }
 
 /* ---------- diálogo ---------- */
+// Los formularios avisan antes de cerrarse con cambios sin guardar (✕, Escape o el botón Atrás del móvil)
+let dlgHist=false,popWait=null,dlgState='';
+const dlgVals=()=>[...document.querySelectorAll('#ov input:not([type=file]),#ov select,#ov textarea')].map(x=>x.type==='checkbox'?x.checked:x.value).join('\u0001');
+function dlgSnap(){dlgState=dlgVals()}
 function openDlg(title,body,foot){
  const ov=$('#ov');ov.innerHTML='<div class="dlg"><div class="dh"><h3>'+esc(title)+'</h3><button class="btn g" id="dx" aria-label="Cerrar">✕</button></div><div class="db">'+body+'</div><div class="df">'+foot+'</div></div>';
- ov.classList.add('on');document.body.style.overflow='hidden';$('#dx').onclick=closeDlg;ov.scrollTop=0;
+ ov.classList.add('on');document.body.style.overflow='hidden';$('#dx').onclick=()=>askClose();ov.scrollTop=0;
+ if(!dlgHist){try{history.pushState({dlg:1},'');dlgHist=true}catch(_){}}
+ dlgState='';setTimeout(()=>{dlgSnap();$('#dx')?.focus({preventScroll:true})},0);
 }
-function closeDlg(){$('#ov').classList.remove('on');$('#ov').innerHTML='';document.body.style.overflow=''}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')&&!$('#cf'))closeDlg()});
+function closeDlg(){
+ $('#ov').classList.remove('on');$('#ov').innerHTML='';document.body.style.overflow='';if(IMP)IMP.cancel=true;
+ if(dlgHist){dlgHist=false;return new Promise(r=>{popWait=r;history.back();setTimeout(()=>{if(popWait===r){popWait=null;r()}},800)})}
+ return Promise.resolve();
+}
+async function askClose(fromPop){
+ if($('#ov').classList.contains('on')&&dlgState&&dlgVals()!==dlgState&&!await confirmBox('Tienes cambios sin guardar. ¿Cerrar y descartarlos?','Descartar')){if(fromPop){try{history.pushState({dlg:1},'');dlgHist=true}catch(_){}}return}
+ if(fromPop)dlgHist=false;closeDlg();
+}
+addEventListener('popstate',()=>{if(popWait){const r=popWait;popWait=null;return r()}if($('#cf')){$('#cn').click();if($('#ov').classList.contains('on')){try{history.pushState({dlg:1},'');dlgHist=true}catch(_){}}return}if($('#ov').classList.contains('on')){dlgHist=false;askClose(true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')&&!$('#cf'))askClose()});
 function confirmBox(text,yes){return new Promise(res=>{const d=document.createElement('div');d.id='cf';d.style.cssText='position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:30;padding:16px';d.innerHTML='<div class="card" style="max-width:420px"><p style="margin:0 0 14px">'+esc(text)+'</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="cn">Cancelar</button><button class="btn a" id="cy">'+esc(yes||'Sí')+'</button></div></div>';document.body.appendChild(d);$('#cn').onclick=()=>{d.remove();res(false)};$('#cy').onclick=()=>{d.remove();res(true)}})}
 
 /* ---------- factura emitida (solo registro, no se crean facturas) ---------- */
@@ -499,7 +619,11 @@ function editEmi(f0,preset){
   if(src==='tot'){const t=num(v('#e_tot'));const b=r2(t/(1+pct/100));setv('#e_base',b);setv('#e_iva',r2(t-b))}else if(src==='iva')setv('#e_tot',r2(num(v('#e_base'))+num(v('#e_iva'))));else{const b=num(v('#e_base'));const i=r2(b*pct/100);setv('#e_iva',i);setv('#e_tot',r2(b+i))}};
  $('#e_base').oninput=()=>recalc('base');$('#e_pct').oninput=()=>recalc('base');$('#e_iva').oninput=()=>recalc('iva');$('#e_tot').oninput=()=>recalc('tot');
  $('#e_tipo').onchange=()=>{if(!isRebu()&&!num(v('#e_pct')))setv('#e_pct',21);recalc('tot')};if(isRebu())recalc('tot');
- const checkNum=()=>{const n=v('#e_num').trim();const dup=n&&S.emi.find(x=>x.num===n&&x.id!==f.id);$('#e_warn').innerHTML=dup?'<div class="msg e">Ya tienes registrada la factura '+esc(n)+'.</div>':''};$('#e_num').oninput=checkNum;checkNum();
+ // Facturas importadas con líneas: se conservan las líneas (y su desglose de IVA) si no se tocan los importes
+ const amt=()=>['#e_base','#e_pct','#e_iva','#e_tot','#e_tipo'].map(v).join('|'),amt0=amt();
+ if(f.lineas&&new Set(f.lineas.map(l=>num(l.iva))).size>1){const p=document.createElement('p');p.className='mut';p.style.cssText='margin:0;font-size:14px';p.textContent='Factura con varios tipos de IVA ('+[...new Set(f.lineas.map(l=>num(l.iva)+' %'))].join(', ')+'). Si cambias los importes, se guardará con un solo tipo.';$('#e_rb').after(p)}
+ dlgSnap();
+ const checkNum=()=>{const n=v('#e_num').trim();const dup=n&&S.emi.find(x=>normN(x.num)===normN(n)&&x.id!==f.id);$('#e_warn').innerHTML=dup?'<div class="msg e">Ya tienes registrada la factura '+esc(n)+'.</div>':''};$('#e_num').oninput=checkNum;checkNum();
  const take=async fl=>{if(!fl)return;file=fl;$('#e_st').textContent='Archivo elegido: '+fl.name+' ('+Math.round(fl.size/1024)+' KB)';preview(fl,'#e_pv');if(nuevo||!f.num)await leerE(fl)};
  $('#e_file').onchange=e=>take(e.target.files[0]);
  const drop=$('#e_drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');take(e.dataTransfer.files[0])};
@@ -520,23 +644,24 @@ function editEmi(f0,preset){
   }catch(e){$('#e_st').textContent='No se pudo leer automáticamente. Rellena los datos a mano.'}
  }
  function collect(){
-  Object.assign(f,{num:v('#e_num').trim(),fecha:v('#e_fecha'),tipo:v('#e_tipo'),cocheId:v('#e_coche')||'',cliente:{nombre:v('#c_nombre').trim(),nif:v('#c_nif').trim()},info:v('#e_info').trim(),base:r2(num(v('#e_base'))),ivaPct:num(v('#e_pct')),iva:r2(num(v('#e_iva'))),total:r2(num(v('#e_tot')))});
-  delete f.lineas;
+  const igual=amt()===amt0;
+  Object.assign(f,{num:v('#e_num').trim(),fecha:v('#e_fecha'),tipo:v('#e_tipo'),cocheId:v('#e_coche')||'',cliente:Object.assign({},f.cliente,{nombre:v('#c_nombre').trim(),nif:v('#c_nif').trim()}),info:v('#e_info').trim(),base:r2(num(v('#e_base'))),ivaPct:num(v('#e_pct')),iva:r2(num(v('#e_iva'))),total:r2(num(v('#e_tot')))});
+  if(f.lineas&&igual){const t=calcEmi(f);Object.assign(f,{base:t.base,iva:t.iva,total:t.total})}else delete f.lineas;
   if(!f.num)return toast('Falta el número de factura',1),null;if(!f.fecha)return toast('Falta la fecha',1),null;if(!f.total)return toast('Falta el total',1),null;
   if(f.tipo!=='venta_rebu'&&Math.abs(f.base+f.iva-f.total)>0.05)return toast('Base + IVA no coincide con el total',1),null;
-  if(S.emi.find(x=>x.num===f.num&&x.id!==f.id))return toast('Ese número ya está registrado',1),null;
+  if(S.emi.find(x=>normN(x.num)===normN(f.num)&&x.id!==f.id))return toast('Ese número ya está registrado',1),null;
   return f;
  }
- $('#e_save').onclick=async()=>{if(!collect())return;await saveDoc('emitidas',f);toast('Factura guardada');closeDlg()};
+ $('#e_save').onclick=e=>busy(e.currentTarget,async()=>{if(!collect()||!await checkEmi(f,f0))return;await saveDoc('emitidas',f);toast('Factura guardada');closeDlg()});
  if($('#e_drive'))$('#e_drive').onclick=async e=>{
-  const btn=e.currentTarget;if(!collect())return;if(!file&&!f.driveId)return toast('Elige primero el PDF o la foto de la factura',1);
+  const btn=e.currentTarget;if(btn.disabled||!collect())return;if(!file&&!f.driveId)return toast('Elige primero el PDF o la foto de la factura',1);btn.disabled=true;const okc=await checkEmi(f,f0);btn.disabled=false;if(!okc)return;
   btn.disabled=true;btn.textContent='Guardando…';await saveDoc('emitidas',f);if(!file){toast('Guardada');return closeDlg()}
   if(!mcp){toast('Guardada, pero Drive no está disponible aquí',1);btn.disabled=false;btn.textContent='Guardar y subir a Drive';return}
   btn.textContent='Subiendo…';$('#e_st').textContent='Subiendo a Drive… Si tarda, mira si Claude te pide permiso para Google Drive.';
   try{const parent=await ensurePath(['Facturas emitidas',f.fecha.slice(0,4),'T'+qOf(f.fecha)]);const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);const type=file.type||(isPdf?'application/pdf':'image/jpeg');const ext=(file.name.match(/\.[a-z0-9]+$/i)||[isPdf?'.pdf':'.jpg'])[0].toLowerCase();const name='Factura_'+f.num.replace(/[^\p{L}\p{N}_-]/gu,'')+'_'+(f.cliente.nombre||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'_')+ext;f.driveId=await upload(name,file,type,parent);f.driveName=name;await saveDoc('emitidas',f);toast('Guardada en Drive ✓');closeDlg()}
   catch(err){$('#e_st').textContent='No se subió: '+driveErr(err)+' La factura sí está guardada.';toast(driveErr(err),1);btn.disabled=false;btn.textContent='Reintentar subida'}
  };
- if($('#e_del'))$('#e_del').onclick=async()=>{if(await confirmBox('¿Eliminar la factura '+f.num+' del registro? El archivo de Drive no se borra.','Eliminar')){await delDoc('emitidas',f.id);toast('Eliminada');closeDlg()}};
+ if($('#e_del'))$('#e_del').onclick=async()=>{if(await okPeriodo(f0.fecha)&&await confirmBox('¿Eliminar la factura '+f.num+' del registro?'+(f0.tipo!=='taller'&&f0.cocheId?' El coche volverá a estar en stock.':'')+(SA?'':' El archivo de Drive no se borra.'),'Eliminar')){await delDoc('emitidas',f.id);toast('Eliminada');closeDlg()}};
 }
 async function preview(fl,sel){
  const pv=$(sel);pv.innerHTML='';const isPdf=fl.type==='application/pdf'||/\.pdf$/i.test(fl.name);
@@ -559,13 +684,26 @@ function editJust(c,onSaved){
  '<div class="msg">Vehículo: <b>'+esc(c.modelo||'')+'</b> · Matrícula '+esc(c.matricula||'—')+' · Bastidor '+esc(c.vin||'—')+' · '+esc(c.km?Number(num(c.km)).toLocaleString('es-ES')+' km':'km sin indicar')+'</div>',
  '<button class="btn" id="j_pdf">Descargar PDF</button><button class="btn p" id="j_save">Guardar y apuntar la compra</button>');
  const read=()=>{Object.assign(j,{nombre:$('#j_nom').value.trim(),dni:$('#j_dni').value.trim(),dir:$('#j_dir').value.trim(),cp:$('#j_cp').value.trim(),fecha:$('#j_fecha').value,precio:r2(num($('#j_precio').value)),pago:$('#j_pago').value.trim(),lugar:$('#j_lugar').value.trim()});if(!j.nombre||!j.dni)return toast('Falta el nombre o el DNI del vendedor',1),null;if(!j.precio)return toast('Falta el precio',1),null;return j};
- $('#j_pdf').onclick=async()=>{if(!read())return;await saveFile('Justificante_compra_'+(c.matricula||'vehiculo')+'.pdf',await pdfJust(c,j))};
- $('#j_save').onclick=async()=>{if(!read())return;c.justificante=j;c.extras=(c.extras||[]).filter(x=>!x.just);c.extras.unshift({c:'Compra a particular ('+j.nombre+')',imp:j.precio,compra:true,just:true});if(j.fecha)c.fechaCompra=j.fecha;c.origen='Particular';await saveDoc('coches',c);toast('Justificante guardado y compra apuntada');closeDlg();if(onSaved)onSaved()};
+ const avisoTxt=()=>{const l=[j.nombre,j.dir,j.cp,j.lugar,c.modelo,emisor().nombre].filter(x=>x&&pdfTxt(x)!==x);return l.length?confirmBox('El PDF no admite algunas letras y se escribirán así: '+l.map(x=>'«'+x+'» → «'+pdfTxt(x)+'»').join('; ')+'. Revisa que el nombre sea correcto. ¿Descargar?','Descargar'):true};
+ $('#j_pdf').onclick=async()=>{if(!read()||!await avisoTxt())return;await saveFile('Justificante_compra_'+(c.matricula||'vehiculo')+'.pdf',await pdfJust(c,j))};
+ $('#j_save').onclick=e=>busy(e.currentTarget,async()=>{if(!read())return;
+  const fac=S.rec.filter(r=>r.cocheId===c.id&&r.categoria==='Compra vehículo');
+  if(fac.length&&!await confirmBox(cocheLbl(c)+' ya tiene una factura de compra ('+eur(sum(fac,r=>num(r.total)))+'). Si apuntas también la compra a particular, se contará dos veces. ¿Apuntarla igualmente?','Apuntar'))return;
+  const man=(c.extras||[]).filter(x=>x.compra&&!x.just&&!esCompraInv(x));
+  if(man.length&&!await confirmBox('El coche ya tiene una compra apuntada a mano ('+man.map(x=>(x.c||'compra')+' '+eur(x.imp)).join(', ')+'). El justificante la sustituye para no contarla dos veces. ¿Seguir?','Sustituir'))return;
+  if(!await okPeriodo(j.fecha,c.fechaCompra))return;
+  c.justificante=j;c.extras=(c.extras||[]).filter(x=>!x.compra);c.extras.unshift({c:'Compra a particular ('+j.nombre+')',imp:j.precio,compra:true,just:true});if(j.fecha)c.fechaCompra=j.fecha;c.origen='Particular';await saveDoc('coches',c);toast('Justificante guardado y compra apuntada');closeDlg();if(onSaved)onSaved()});
 }
+// La fuente del PDF solo tiene letras occidentales: el resto se translitera (Ł→L, Ш→Sh, ș→s)
+const CYR={А:'A',Б:'B',В:'V',Г:'G',Ґ:'G',Д:'D',Е:'E',Є:'Ye',Ё:'Yo',Ж:'Zh',З:'Z',И:'I',І:'I',Ї:'Yi',Й:'Y',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'Kh',Ц:'Ts',Ч:'Ch',Ш:'Sh',Щ:'Shch',Ъ:'',Ы:'Y',Ь:'',Э:'E',Ю:'Yu',Я:'Ya'};
+const LAT={Ł:'L',ł:'l',Đ:'D',đ:'d',Ħ:'H',ħ:'h',ı:'i',Ŀ:'L',ŀ:'l',ß:'ß',Ø:'Ø',ø:'ø',Æ:'Æ',æ:'æ',Œ:'OE',œ:'oe'};
+const PDF_OK=/[\x20-\x7E\u00a0-\u00ff€–—‘’“”•…]/;
+function translit(s){return Array.from(String(s??'')).map(ch=>{if(PDF_OK.test(ch))return ch;if(LAT[ch])return LAT[ch];const up=CYR[ch.toUpperCase()];if(up!=null)return ch===ch.toUpperCase()?up:up.toLowerCase();const b=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return Array.from(b).every(x=>PDF_OK.test(x))?b:''}).join('')}
+const pdfTxt=s=>translit(s).replace(/[^\x20-\x7E\u00a0-\u00ff€–—‘’“”•…]/g,'');
 async function pdfJust(c,j){
  const {PDFDocument,StandardFonts,rgb}=PDFLib;const doc=await PDFDocument.create();const pg=doc.addPage([595.28,841.89]);const W=595.28,H=841.89,M=56;
  const R=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);const INK=rgb(.12,.13,.18),MUT=rgb(.42,.45,.53),NAVY=rgb(.106,.165,.337);
- const clean=s=>String(s??'').replace(/[^\x20-\x7E -ÿ€–—‘’“”•…]/g,'');
+ const clean=pdfTxt;
  let y=H-70;const T=(s,x,yy,o={})=>pg.drawText(clean(s),{x,y:yy,size:o.s||10.5,font:o.b?B:R,color:o.c||INK});
  const P=(s,o={})=>{const words=clean(s).split(' ');let cur='';const sz=o.s||10.5,f=o.b?B:R;for(const w of words){const t=cur?cur+' '+w:w;if(f.widthOfTextAtSize(t,sz)>W-2*M){T(cur,M,y,o);y-=sz*1.5;cur=w}else cur=t}if(cur){T(cur,M,y,o);y-=sz*1.5}y-=4};
  pg.drawRectangle({x:0,y:H-8,width:W,height:8,color:NAVY});
@@ -614,13 +752,16 @@ async function upload(name,blob,type,parent){
 const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)});
 
 /* ---------- factura recibida ---------- */
+// Al registrar la factura de compra de un coche importado del inventario, se quita la compra provisional del inventario
+async function quitarCompraInv(r){if(r.categoria!=='Compra vehículo'||!r.cocheId)return;const c=S.coches.find(c=>c.id===r.cocheId);
+ if(c&&(c.extras||[]).some(esCompraInv)){const c2=JSON.parse(JSON.stringify(c));c2.extras=c2.extras.filter(x=>!esCompraInv(x));await saveDoc('coches',c2);toast('Se ha quitado la compra provisional del inventario de '+cocheLbl(c))}}
 function editRec(r0){
  const nuevo=!r0;const r=r0?JSON.parse(JSON.stringify(r0)):{id:uid(),fecha:today(),categoria:'Piezas y recambios',regimen:'general',deducible:true,ivaPct:21};
  let file=null;
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  openDlg(nuevo?'Añadir factura recibida':'Factura de '+(r.proveedor||''),
  '<div class="drop" id="r_drop">'+(r.driveId?'<p style="margin:0 0 10px">Archivo en Drive: <b>'+esc(r.fileName||'factura')+'</b> · <a href="https://drive.google.com/file/d/'+encodeURIComponent(r.driveId)+'/view" target="_blank" rel="noopener">Abrir en Drive</a></p><p class="mut" style="margin:0 0 8px;font-size:14px">Si quieres cambiarlo, elige otro archivo:</p>':'<p style="margin:0 0 10px"><b>'+(SA?'PDF o foto de la factura':nuevo?'Sube el PDF o una foto de la factura':'Esta factura no tiene archivo. Añade el PDF o una foto')+'</b></p>')+'<label class="btn" style="display:inline-flex;color:var(--ink);position:relative">Elegir archivo<input type="file" id="r_file" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><p class="mut" id="r_st" style="margin:10px 0 0;font-size:14px">'+(SA?'Ábrelo para verlo mientras copias los datos. El archivo no se guarda en la app.':nuevo?'Se leerá sola y rellenará los datos. Revísalos antes de guardar.':'')+'</p><div id="r_pv" style="margin-top:10px"></div></div>'+
- '<div class="g2">'+fi('r_prov','Proveedor',r.proveedor)+fi('r_nif','NIF proveedor',r.nif)+fi('r_num','Nº factura',r.numero)+fi('r_fecha','Fecha',r.fecha,'type="date"')+'</div>'+
+ '<div class="g2">'+fi('r_prov','Proveedor',r.proveedor)+fi('r_nif','NIF proveedor',r.nif)+fi('r_num','Nº factura',r.numero)+fi('r_fecha','Fecha',r.fecha,'type="date"')+'</div><div id="r_warn"></div>'+
  '<div class="g2"><label class="fm">Categoría<select id="r_cat">'+CATS.map(c=>'<option'+(c===r.categoria?' selected':'')+'>'+c+'</option>').join('')+'</select></label><label class="fm">Coche<select id="r_coche">'+cocheOpts(r.cocheId)+'</select></label>'+fi('r_con','Concepto (opcional)',r.concepto).replace('<label>','<label class="fm">')+'</div>'+
  '<fieldset><legend>Importes</legend><div class="g2"><label class="fm">Régimen<select id="r_reg"><option value="general">IVA general</option><option value="rebu">REBU (sin IVA desglosado)</option><option value="exento">Exento / sin IVA</option></select></label>'+fi('r_base','Base imponible',r.base,'inputmode="decimal"')+fi('r_pct','IVA %',r.ivaPct,'inputmode="decimal"')+fi('r_iva','Cuota IVA',r.iva,'inputmode="decimal"')+fi('r_tot','Total',r.total,'inputmode="decimal"')+'</div><label class="chk"><input type="checkbox" id="r_ded"'+(r.deducible?' checked':'')+'> IVA deducible (factura a tu nombre, gasto del negocio)</label></fieldset>',
  (nuevo?'':'<button class="btn g" id="r_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+(SA?'<button class="btn p" id="r_save">Guardar</button>':'<button class="btn" id="r_save">Guardar</button><button class="btn p" id="r_drive">Guardar y subir a Drive</button>'));
@@ -632,6 +773,8 @@ function editRec(r0){
   else{const b=num($('#r_base').value);const i=r2(b*pct/100);$('#r_iva').value=String(i).replace('.',',');$('#r_tot').value=String(r2(b+i)).replace('.',',')}};
  $('#r_base').oninput=()=>recalc('base');$('#r_pct').oninput=()=>recalc('base');$('#r_iva').oninput=()=>recalc('iva');$('#r_tot').oninput=()=>recalc('tot');
  $('#r_reg').onchange=()=>{if($('#r_reg').value==='general'){$('#r_pct').value=21;$('#r_ded').checked=true}recalc('tot')};
+ const checkDup=()=>{const n=$('#r_num').value.trim(),nif=normP($('#r_nif').value),pr=$('#r_prov').value.trim().toLowerCase();const d=n&&S.rec.find(x=>x.id!==r.id&&normN(x.numero)===normN(n)&&(nif?normP(x.nif)===nif:String(x.proveedor||'').trim().toLowerCase()===pr));$('#r_warn').innerHTML=d?'<div class="msg e">Ya tienes registrada la factura '+esc(n)+' de '+esc(d.proveedor)+' ('+fdate(d.fecha)+', '+eur(d.total)+').</div>':''};
+ for(const id of['#r_num','#r_nif','#r_prov'])$(id).addEventListener('input',checkDup);checkDup();
  $('#r_cat').onchange=()=>{if($('#r_cat').value==='Compra vehículo'&&!$('#r_coche').value)toast('Asigna el coche para calcular su margen')};
  {
   const drop=$('#r_drop');
@@ -662,26 +805,29 @@ function editRec(r0){
   if(Math.abs(r.base+r.iva-r.total)>0.05)return toast('Base + IVA no coincide con el total',1),null;
   return r;
  }
- $('#r_save').onclick=async()=>{if(!collect())return;await saveDoc('recibidas',r);toast('Factura guardada');closeDlg()};
+ $('#r_save').onclick=e=>busy(e.currentTarget,async()=>{if(!collect()||!await checkRec(r,r0))return;await saveDoc('recibidas',r);await quitarCompraInv(r);toast('Factura guardada');closeDlg()});
  if($('#r_drive'))$('#r_drive').onclick=async e=>{
   const btn=e.currentTarget;const stl=t=>{$('#r_st').textContent=t;$('#r_st').scrollIntoView({block:'center'})};
-  if(!collect())return;
+  if(btn.disabled||!collect())return;
   if(!file&&!r.driveId)return toast('Elige primero el PDF o la foto de la factura',1);
+  btn.disabled=true;const okc=await checkRec(r,r0);btn.disabled=false;if(!okc)return;
   btn.disabled=true;btn.textContent='Guardando…';stl('Guardando la factura…');
   try{await Promise.race([saveDoc('recibidas',r),new Promise((_,j)=>setTimeout(()=>j(new Error('No se pudo guardar (sin conexión). Inténtalo otra vez.')),15000))])}catch(err){btn.disabled=false;btn.textContent='Guardar y subir a Drive';stl(err.message);return toast(err.message,1)}
+  await quitarCompraInv(r);
   if(!file){toast('Guardada');return closeDlg()}
   if(!mcp){toast('Guardada, pero Drive no está disponible aquí',1);btn.disabled=false;btn.textContent='Guardar y subir a Drive';return}
   btn.textContent='Subiendo…';stl('Preparando la carpeta en Drive… Si tarda, mira si Claude te pide permiso para Google Drive.');
   try{const parent=await ensurePath(['Facturas recibidas',r.fecha.slice(0,4),'T'+qOf(r.fecha)]);stl('Subiendo el archivo a Drive…');const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);const type=file.type||(isPdf?'application/pdf':'image/jpeg');const ext=(file.name.match(/\.[a-z0-9]+$/i)||[isPdf?'.pdf':'.jpg'])[0].toLowerCase();const name=r.fecha+'_'+r.proveedor.replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'_')+(r.numero?'_'+r.numero.replace(/[^\p{L}\p{N}_-]/gu,''):'')+ext;const id=await upload(name,file,type,parent);r.driveId=id;r.fileName=name;await saveDoc('recibidas',r);toast('Guardada en Drive ✓');closeDlg()}
   catch(err){$('#r_st').textContent='No se subió: '+driveErr(err)+' La factura sí está guardada.';toast(driveErr(err),1);btn.disabled=false;btn.textContent='Reintentar subida'}
  };
- if($('#r_del'))$('#r_del').onclick=async()=>{if(await confirmBox('¿Eliminar esta factura del registro? El archivo de Drive no se borra.','Eliminar')){await delDoc('recibidas',r.id);toast('Eliminada');closeDlg()}};
+ if($('#r_del'))$('#r_del').onclick=async()=>{const cv=r0.categoria==='Compra vehículo'&&S.coches.find(c=>c.id===r0.cocheId);const vend=cv&&coche(cv).vendido;
+  if(await okPeriodo(r0.fecha)&&await confirmBox('¿Eliminar esta factura del registro?'+(vend?' Es la compra de '+cocheLbl(cv)+', que ya está vendido: cambiará su beneficio y el IVA del margen REBU de su venta dejará de calcularse.':'')+(SA?'':' El archivo de Drive no se borra.'),'Eliminar')){await delDoc('recibidas',r.id);toast('Eliminada');closeDlg()}};
 }
 let pdfjs=null;
 async function pdfToText(fl){
  if(!pdfjs){pdfjs=await import(new URL('pdf.min.js',location.href).href);pdfjs.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',location.href).href}
  const pdf=await pdfjs.getDocument({data:new Uint8Array(await fl.arrayBuffer())}).promise;
- let text='';for(let i=1;i<=Math.min(pdf.numPages,4);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}
+ let text='';for(let i=1;i<=Math.min(pdf.numPages,10);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}
  let img=null;if(text.replace(/\s/g,'').length<40){const pg=await pdf.getPage(1);const vp=pg.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;img=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
  return{text,img};
 }
@@ -706,11 +852,24 @@ function editCoche(c0){
 
  function drawCu(){if(!$('#k_cu'))return;const cc=Object.assign({},c,{extras:c.extras.filter(x=>String(x.c).trim()||num(x.imp)).map(x=>({c:x.c,imp:num(x.imp),compra:!!x.compra}))});const k=coche(cc);$('#k_cu').innerHTML=(true?'<fieldset><legend>Cuentas del coche</legend><div class="g2w"><div class="tot" style="justify-self:stretch"><div><span>Compra</span><span>'+eur(k.compraCoste)+'</span></div><div><span>Reparación y gastos</span><span>'+eur(k.gastos)+'</span></div><div class="T"><span>Total invertido</span><span>'+eur(k.invertido)+'</span></div>'+(k.vendido?'<div><span>Venta</span><span>'+eur(k.venta)+'</span></div>'+(k.ivaRebu?'<div><span>IVA margen REBU</span><span>−'+eur(k.ivaRebu)+'</span></div>':'')+'<div class="T"><span>Beneficio</span><span class="'+(k.benef>=0?'pos':'neg')+'">'+eur(k.benef)+'</span></div>':'')+'</div><div><b style="font-size:14px">Facturas de este coche</b>'+(k.recs.length||cc.extras.length?'<table style="margin-top:6px"><tbody>'+k.recs.map(r=>'<tr><td>'+fdate(r.fecha)+'<div class="mut" style="font-size:13px">'+esc(r.proveedor)+' · '+esc(r.categoria)+'</div></td><td class="n">'+eur(costeRec(r))+'</td></tr>').join('')+cc.extras.map(x=>'<tr><td>'+esc(x.c||'Gasto sin factura')+'<div class="mut" style="font-size:13px">Sin factura'+(x.compra?' · Compra':'')+'</div></td><td class="n">'+eur(x.imp)+'</td></tr>').join('')+k.ventas.map(f=>'<tr><td>Venta '+esc(f.num)+'<div class="mut" style="font-size:13px">'+esc(f.cliente?.nombre)+'</div></td><td class="n pos">'+eur(f.tipo==='venta_rebu'?calcEmi(f).total:calcEmi(f).base)+'</td></tr>').join('')+'</tbody></table>':'<p class="mut" style="font-size:14px">Ninguna todavía. En <b>Facturas recibidas</b>, elige este coche al añadir una factura.</p>')+'</div></div></fieldset>':'')}
  drawEx();drawCu();$('#k_add').onclick=()=>{c.extras.push({c:'',imp:'',compra:!c.extras.length&&$('#k_or').value==='Particular'&&!(k&&k.compra)});drawEx()};
- const collect=()=>{Object.assign(c,{matricula:$('#k_mat').value.trim().toUpperCase(),modelo:$('#k_mod').value.trim(),anio:$('#k_anio').value.trim(),km:$('#k_km').value.trim(),vin:$('#k_vin').value.trim(),fechaCompra:$('#k_fc').value,origen:$('#k_or').value,estado:$('#k_est').value,precioObjetivo:num($('#k_obj').value)||'',extras:c.extras.filter(x=>String(x.c).trim()||num(x.imp)).map(x=>({c:String(x.c).trim(),imp:r2(num(x.imp)),compra:!!x.compra}))});if(!c.matricula&&!c.modelo)return toast('Pon la matrícula o el modelo',1),null;return c};
- $('#k_save').onclick=async()=>{if(!collect())return;await saveDoc('coches',c);toast('Coche guardado');closeDlg()};
- if($('#k_vender'))$('#k_vender').onclick=async()=>{if(!collect())return;await saveDoc('coches',c);closeDlg();location.hash='#emitidas';setTimeout(()=>editEmi(null,{cocheId:c.id,tipo:'venta_rebu'}),50)};
- if($('#k_just'))$('#k_just').onclick=async()=>{if(!collect())return;await saveDoc('coches',c);closeDlg();editJust(c)};
- if($('#k_del'))$('#k_del').onclick=async()=>{if(await confirmBox('¿Eliminar '+cocheLbl(c)+'? Sus facturas se quedan, pero sin coche asignado.','Eliminar')){await delDoc('coches',c.id);toast('Coche eliminado');closeDlg()}};
+ const collect=()=>{Object.assign(c,{matricula:$('#k_mat').value.trim().toUpperCase(),modelo:$('#k_mod').value.trim(),anio:$('#k_anio').value.trim(),km:$('#k_km').value.trim(),vin:$('#k_vin').value.trim(),fechaCompra:$('#k_fc').value,origen:$('#k_or').value,estado:$('#k_est').value,precioObjetivo:num($('#k_obj').value)||'',extras:c.extras.filter(x=>String(x.c).trim()||num(x.imp)).map(x=>Object.assign({c:String(x.c).trim(),imp:r2(num(x.imp)),compra:!!x.compra},x.just&&x.compra?{just:true}:{},x.inv&&x.compra?{inv:true}:{}))});if(!c.matricula&&!c.modelo)return toast('Pon la matrícula o el modelo',1),null;return c};
+ const checkCoche=async()=>{
+  const m=normP(c.matricula),dup=m&&S.coches.find(x=>x.id!==c.id&&normP(x.matricula)===m);
+  if(dup&&!await confirmBox('Ya tienes un coche con la matrícula '+dup.matricula+' ('+(dup.modelo||'sin modelo')+'). ¿Guardar otro con la misma matrícula?','Guardar'))return false;
+  if(c0&&(c0.fechaCompra!==c.fechaCompra||JSON.stringify(c0.extras||[])!==JSON.stringify(c.extras))&&!await okPeriodo(c.fechaCompra,c0.fechaCompra))return false;
+  return true};
+ $('#k_save').onclick=e=>busy(e.currentTarget,async()=>{if(!collect()||!await checkCoche())return;await saveDoc('coches',c);toast('Coche guardado');closeDlg()});
+ if($('#k_vender'))$('#k_vender').onclick=e=>busy(e.currentTarget,async()=>{if(!collect()||!await checkCoche())return;await saveDoc('coches',c);await closeDlg();location.hash='#emitidas';setTimeout(()=>editEmi(null,{cocheId:c.id,tipo:'venta_rebu'}),50)});
+ if($('#k_just'))$('#k_just').onclick=e=>busy(e.currentTarget,async()=>{if(!collect()||!await checkCoche())return;await saveDoc('coches',c);await closeDlg();editJust(c)});
+ if($('#k_del'))$('#k_del').onclick=async()=>{
+  const kk=coche(c0);
+  if(kk.ventas.length)return toast('No se puede eliminar un coche con facturas de venta ('+kk.ventas.map(f=>f.num).join(', ')+'): cambiaría el IVA de esas ventas. Elimina antes sus facturas de venta.',1);
+  const fac=S.rec.filter(r=>r.cocheId===c.id).concat(S.emi.filter(f=>f.cocheId===c.id));
+  if(!await okPeriodo(c0.fechaCompra))return;
+  if(await confirmBox('¿Eliminar '+cocheLbl(c)+'?'+(fac.length?' Sus '+fac.length+' facturas se quedan, pero sin coche asignado.':'')+((c0.extras||[]).length?' Se pierden sus gastos sin factura y la compra a particular apuntados en el coche.':''),'Eliminar')){
+   for(const r of S.rec.filter(r=>r.cocheId===c.id))await saveDoc('recibidas',Object.assign({},r,{cocheId:''}));
+   for(const f of S.emi.filter(f=>f.cocheId===c.id))await saveDoc('emitidas',Object.assign({},f,{cocheId:''}));
+   await delDoc('coches',c.id);toast('Coche eliminado');closeDlg()}};
 }
 
 /* ---------- importar desde Drive ---------- */
@@ -724,13 +883,12 @@ function parseTable(md){
  return rows.slice(hi+1).filter(r=>!r.every(c=>/^:?-*:?$/.test(c))&&r.some(c=>c)).map(r=>{const o={};H.forEach((h,i)=>o[h]=(r[i]||'').replace(/^\\-$/,'').trim());return o});
 }
 const dmy=s=>{const m=/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(s||'');return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
-let IMP=null;
 function importDrive(){
  if(!mcp)return toast('Google Drive no está disponible aquí',1);
  if(!sample)return toast('La lectura automática no está disponible aquí',1);
  IMP={step:'buscar',cars:[],items:[],log:''};
  openDlg('Importar desde Drive','<div id="im_b"></div>','<button class="btn" id="im_x">Cerrar</button><button class="btn p" id="im_go">Buscar en Drive</button>');
- $('#im_x').onclick=closeDlg;
+ $('#im_x').onclick=()=>{if(IMP)IMP.cancel=true;closeDlg()};
  $('#im_b').innerHTML='<p style="margin:0">Busca la carpeta del gestor con las subcarpetas <b>EMITIDAS</b> y <b>RECIBIDAS</b> y el <b>INVENTARIO DE COCHES</b>. Lee cada factura y te enseña una tabla para revisar antes de guardar. Las facturas ya importadas se saltan.</p><div class="g2" style="margin-top:12px"><label>Importar facturas desde<input type="month" id="im_desde" value="'+new Date().getFullYear()+'-05"></label></div><div id="im_st" class="msg" style="margin-top:12px;display:none"></div>';
  $('#im_go').onclick=()=>runImport().catch(e=>{st(driveErr(e),1);$('#im_go').disabled=false});
 }
@@ -768,12 +926,14 @@ async function runImport(){
   }catch(e){items.push({kind:x.kind,file:x.f,d:{},err:e?.code==='rate_limited'?'Límite de lecturas, prueba más tarde':(e?.message||'No se pudo leer'),sel:false})}
   n++;st('Leyendo facturas… '+n+' de '+todo.length);
  };
- const q=[...todo];await Promise.all([0,1,2].map(async()=>{while(q.length)await work(q.shift())}));
+ const q=[...todo];await Promise.all([0,1,2].map(async()=>{while(q.length&&!IMP.cancel)await work(q.shift())}));
+ if(IMP.cancel||!$('#im_b'))return;
  // filtrar por fecha y duplicados
  const keys=new Set(S.emi.map(f=>'E'+f.num).concat(S.rec.map(r=>'R'+normP(r.nif)+normP(r.numero))));
  for(const it of items){
   const d=it.d;if(it.err)continue;
-  if(d.fecha&&d.fecha<desde){it.sel=false;it.note='Anterior a la fecha elegida'}
+  if(!okFecha(d.fecha)){it.err='Fecha no leída o no válida ('+(d.fecha||'vacía')+'): regístrala a mano';it.sel=false;continue}
+  if(d.fecha<desde){it.sel=false;it.note='Anterior a la fecha elegida'}
   const k=it.kind==='E'?'E'+(d.numero||''):'R'+normP(d.nif)+normP(d.numero);
   if((d.numero)&&keys.has(k)){it.sel=false;it.note='Duplicada'}else if(d.numero)keys.add(k);
   if(it.kind==='E'){const cv=cars.find(c=>c.fraVenta&&c.fraVenta===d.numero);if(cv)it.cocheId=cv.c.id}
@@ -802,12 +962,13 @@ async function saveImport(){
  const go=$('#im_go');go.disabled=true;st('Guardando…');
  const cars=IMP.cars.filter(x=>x.sel&&!x.exist),items=IMP.items.filter(x=>x.sel&&!x.err);let ne=0,nr=0,nc=0;
  const compraOK=new Set(items.filter(x=>x.kind==='R'&&x.cocheId&&x.d.categoria==='Compra vehículo').map(x=>x.cocheId).concat(S.rec.filter(r=>r.categoria==='Compra vehículo').map(r=>r.cocheId)));
- for(const x of IMP.cars){if(!x.sel||x.exist)continue;if(!compraOK.has(x.c.id)&&x.adq)x.c.extras=[{c:'Compra (según inventario)',imp:r2(x.adq),compra:true}];await saveDoc('coches',x.c);nc++}
+ for(const x of IMP.cars){if(!x.sel||x.exist)continue;if(!compraOK.has(x.c.id)&&x.adq)x.c.extras=[{c:'Compra (según inventario)',imp:r2(x.adq),compra:true,inv:true}];await saveDoc('coches',x.c);nc++}
  for(const x of items){const d=x.d;
   if(x.kind==='E'){const f={id:uid(),num:String(d.numero||'').trim(),fecha:d.fecha||'',tipo:TIPOS[d.tipo]?d.tipo:'taller',cliente:Object.assign({nombre:'',nif:'',dir:'',cp:'',ciudad:'',prov:''},d.cliente||{}),cocheId:x.cocheId||'',info:d.info||'',pago:'',lineas:(d.lineas||[]).map(l=>({c:String(l.c||''),q:num(l.q)||1,p:num(l.p),iva:d.tipo==='venta_rebu'?0:num(l.iva)})),driveId:x.file.id,driveName:x.file.title,srcId:x.file.id,importada:true};Object.assign(f,(({base,iva,total})=>({base,iva,total}))(calcEmi(f)));await saveDoc('emitidas',f);ne++}
   else{const reg=['general','rebu','exento'].includes(d.regimen)?d.regimen:'general';const r={id:uid(),proveedor:d.proveedor||'',nif:d.nif||'',numero:String(d.numero||''),fecha:d.fecha||'',categoria:CATS.includes(d.categoria)?d.categoria:'Otros',cocheId:x.cocheId||'',concepto:d.concepto||'',regimen:reg,base:r2(num(d.base)),ivaPct:num(d.ivaPct),iva:r2(num(d.iva)),total:r2(num(d.total)),deducible:reg==='general'&&num(d.iva)>0,driveId:x.file.id,fileName:x.file.title,srcId:x.file.id,importada:true};await saveDoc('recibidas',r);nr++}
   st('Guardando… '+(ne+nr)+' de '+items.length);
  }
+ for(const id of new Set(items.filter(x=>x.kind==='R'&&x.cocheId&&x.d.categoria==='Compra vehículo').map(x=>x.cocheId)))await quitarCompraInv({categoria:'Compra vehículo',cocheId:id});
  closeDlg();toast('Importado: '+nc+' coches, '+ne+' emitidas y '+nr+' recibidas');
 }
 

@@ -10,9 +10,9 @@
     const st = { filters: [], order: null, limit: null, head: false, count: null };
     const b = {
       select(cols, opt) { st.cols = cols; if (opt) { st.head = !!opt.head; st.count = opt.count; } return b; },
-      upsert(rows) { return call('upsert', { user: session && session.user.id, rows }); },
+      upsert(rows) { const a = { user: session && session.user.id, rows }; return { select() { return call('upsert', a); }, then(res, rej) { return call('upsert', a).then(res, rej); } }; },
       order(c, o) { st.order = [c, o.ascending]; return b; }, limit(n) { st.limit = n; return b; },
-      gt(c, v) { st.filters.push(['gt', c, v]); return b; }, eq(c, v) { st.filters.push(['eq', c, v]); return b; },
+      gt(c, v) { st.filters.push(['gt', c, v]); return b; }, gte(c, v) { st.filters.push(['gte', c, v]); return b; }, in(c, v) { st.filters.push(['in', c, v]); return b; }, eq(c, v) { st.filters.push(['eq', c, v]); return b; },
       then(res, rej) { return call('select', { user: session && session.user.id, st }).then(res, rej); },
     };
     return b;

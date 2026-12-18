@@ -20,16 +20,23 @@ Funciona en el navegador, sin instalar nada y sin servidor propio.
 
 ## Cómo calcula el IVA
 
+- **Importes**: se pueden escribir `10.000`, `10.000,00`, `10000`, `10000.00` o `10 000 €`.
 - **IVA general**: base × tipo de IVA de cada línea, redondeado a céntimos.
 - **REBU** (régimen especial de los bienes usados): la factura no desglosa IVA.
   El IVA va dentro del margen del coche:
-  `IVA del margen = (venta − compra) × 21 / 121`, solo si hay margen positivo.
+  `IVA del margen = (ventas − compra) × 21 / 121`, solo si hay margen positivo.
   El margen se calcula sobre el precio de compra, no sobre las reparaciones.
+- Si un coche tiene varias facturas de venta o una rectificativa, el IVA de su
+  margen se reparte entre ellas por fecha: el Resumen y la ficha del coche cuadran.
+- El IVA REBU solo se calcula si la venta está **enlazada a su coche** y la
+  compra está registrada. Si falta algo, el Resumen lo avisa en rojo.
 - **IVA a pagar** del trimestre = IVA repercutido + IVA del margen REBU − IVA
   soportado deducible.
-- El IVA REBU solo se calcula si la venta está **enlazada a su coche** y la
-  compra está registrada.
-- Es orientativo: la liquidación oficial la hace tu gestor.
+- **Resultado** del Resumen = ingresos − facturas recibidas − compras a
+  particulares y gastos sin factura (en la fecha de compra del coche). Es por
+  fechas de factura; el beneficio de cada coche está en **Coches**.
+- Es orientativo: la liquidación oficial la hace tu gestor. Los criterios que
+  conviene validar con él están en `auditoria/INFORME.md` (sección 5).
 
 ## Dónde se guardan los datos
 
@@ -70,9 +77,9 @@ Las pruebas leen las funciones de cálculo directamente de `web/index.html`, as�
 que comprueban el mismo código que usa la app. También se ejecutan solas en
 GitHub en cada cambio.
 
-Hay una prueba marcada como pendiente (`TODO`): un importe escrito como
-`10.000` (sin coma) se lee hoy como 10 en lugar de 10.000. `10.000,00` sí se
-lee bien.
+`pruebas/auditoria.test.mjs` reproduce los casos de la auditoría del 18-dic-2026
+(`auditoria/INFORME.md`). Los escenarios en navegador y de sincronización con un
+servidor falso están en `auditoria/navegador/` (ver `auditoria/LEEME.md`).
 
 ## Publicación
 

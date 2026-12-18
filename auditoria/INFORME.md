@@ -398,3 +398,64 @@ Cómo repetirlas: ver `auditoria/LEEME.md`.
 - **Cifras de IVA y resultado para presentar impuestos**: **no fiable todavía**. Hay errores demostrados en el IVA REBU y en el resultado (C-02 a C-05).
 - **Varios dispositivos con la nube**: **no está lista**; hay caminos demostrados de pérdida y mezcla de datos (C-06 a C-09).
 - Con las correcciones de los puntos 2 a 7 del plan, que son acotadas y no cambian el diseño ni la tecnología, la app quedaría en buen estado para el uso de una compraventa pequeña en un solo dispositivo.
+
+---
+
+## 14. Estado tras la etapa 2 (correcciones, 18/12/2026)
+
+Copia de seguridad previa: `copia_codigo_antes_etapa2_2026-12-18.zip` en Archivos del proyecto (carpeta `auditoria/`), con el código de `main` (commit `f219fc6`) tal como estaba antes de corregir.
+
+Verificado con las 57 pruebas de `npm test` (incluye `pruebas/auditoria.test.mjs`) y repitiendo los escenarios de `auditoria/navegador/`.
+
+| ID | Estado | Qué se ha hecho |
+|---|---|---|
+| C-01 | ✅ Corregido y verificado | `10.000`, `1.234.567`, `120.000 km`, `−500` y `1,234.56` se leen bien. El justificante sale con 10.000,00 € y 120.000 km. |
+| C-02 | ✅ Corregido y verificado | El Resumen resta compras a particulares y gastos sin factura, en la fecha de compra del coche. Caso 2: resultado 1.152,89 €. También en el CSV. |
+| C-03 | ✅ Corregido y verificado | El IVA REBU del coche se reparte entre sus facturas de venta por fecha: varias ventas y rectificativas cuadran con la ficha. *Criterio pendiente de validar con el gestor.* |
+| C-04 | ✅ Corregido y verificado | No se puede borrar un coche con ventas. Al borrar uno sin ventas se quita el enlace de sus facturas. Borrar la compra de un coche vendido avisa del efecto. |
+| C-05 | ✅ Corregido y verificado | Sin compra no se calcula el IVA REBU, y el Resumen avisa en rojo de ventas REBU sin coche o sin compra. Guardar una venta REBU así pide confirmación. |
+| C-06 | ✅ Corregido y verificado (servidor falso) | Antes de subir se comprueba si otro dispositivo cambió el registro. Si es así, se queda la versión de la nube y la del dispositivo se guarda para descargarla. Un borrado ya no elimina una edición posterior. |
+| C-07 | ✅ Corregido y verificado (servidor falso) | «Usar solo los de la cuenta» vacía la cola y descarga antes una copia. |
+| C-08 | ✅ Corregido y verificado (servidor falso) | Los datos de otra cuenta no se pueden juntar: se ofrece volver a esa cuenta (y subir sus cambios) o descargar copia y vaciar. |
+| C-09 | ✅ Corregido y verificado | Restaurar descarga antes una copia, avisa de que afecta a todos los dispositivos y guarda primero y borra después. |
+| C-10 | ✅ Corregido | El justificante sustituye la compra apuntada a mano y pide confirmación si ya hay factura de compra. La compra provisional del inventario se quita al registrar la factura de compra. La ficha y el Resumen avisan de coches con dos compras. Además, editar un coche ya no borra la marca del justificante. |
+| A-01 | ✅ Corregido y verificado | Aviso de factura recibida repetida (mismo NIF y número) mientras se escribe y al guardar. |
+| A-02 | ✅ Corregido y verificado | Un coche con venta anulada por rectificativa vuelve a stock. |
+| A-03 | ✅ Corregido y verificado | Ajustes → «Trimestres ya presentados»: cambiar o borrar datos de esos trimestres pide confirmación. |
+| A-04 | ✅ Aviso añadido | Avisa al vender en REBU un coche comprado con IVA deducible. *Pendiente de validar con el gestor.* |
+| A-05 | ✅ Corregido y verificado (servidor falso) | La cola de cambios se relee del almacenamiento: dos pestañas ya no se pisan. |
+| A-06 | ✅ Corregido y verificado | Los avisos se agrupan y las listas se guardan en memoria: 6.000 facturas se descargan en 1,5 s (antes 29 s). |
+| A-07 | 🟡 Mejorado | Si no queda espacio, la sincronización lo dice en lugar de callar. El límite de unos 17.000 registros sigue (sería pasar a IndexedDB, un cambio mayor que no he hecho). |
+| A-08 | ✅ Corregido y verificado | `config.js`, `local-store.js` y `cloud-sync.js` se piden primero a la red: la página nueva ya no se ejecuta con JavaScript antiguo. |
+| A-09 | ✅ Corregido y verificado | Fechas escapadas; las copias e importaciones con fechas no válidas se rechazan. |
+| A-10 | ✅ Corregido (no probado: solo claude.ai) | Facturas importadas sin fecha válida se marcan para registrar a mano; «Cerrar» detiene la importación; se leen hasta 10 páginas. La búsqueda de carpetas por nombre no se ha cambiado. |
+| A-11 | ✅ Corregido y verificado | Letras no occidentales se transliteran (Łukasz Шевченко → Lukasz Shevchenko) y se avisa antes de descargar. |
+| A-12 | ✅ Aviso añadido | En iPhone, la tarjeta de instalar explica que hay que instalarla antes de empezar. No probado en un iPhone real. |
+| A-13 | ✅ Corregido y verificado (servidor falso) | Arriba se ve «Sesión caducada · N sin subir» y Ajustes propone volver a entrar con el mismo email. |
+| M-01 | ✅ Corregido y verificado | Lo que ya se tiene no se vuelve a aplicar ni a repintar. |
+| M-02 | ✅ Corregido y verificado | ✕, Escape y Atrás preguntan si hay cambios sin guardar. Atrás cierra el formulario. |
+| M-03 | ✅ Explicado en pantalla | Coches y Resumen explican qué mide cada cifra; «Vendidos este año» usa la fecha de la última venta. *Criterio contable pendiente de validar.* |
+| M-04 | ✅ Corregido | Las facturas importadas conservan sus líneas y tipos de IVA si no se tocan los importes, y avisan si se van a perder. |
+| M-05 | ✅ Corregido y verificado | Copias con datos no válidos se rechazan; una copia sin datos del negocio mantiene los actuales. |
+| M-06 | ✅ Corregido y verificado | Aviso de matrícula repetida (ignora espacios y guiones). |
+| M-07 | ✅ Corregido y verificado | Celdas que empiezan por `= + - @` se protegen; el CSV incluye tipo de IVA, IVA REBU por venta, compras y gastos sin factura y avisos. Se llama `Resumen_AAAA.csv`. |
+| M-08 | ✅ Corregido y verificado | Tablas con desplazamiento dentro de su tarjeta y cifras grandes que caben. |
+| M-09 | 🟡 Mejorado | Guardar ya no relee el almacenamiento. Con miles de facturas en un año, pintar la tabla entera sigue costando unos 0,6 s; la solución sería paginar la lista (cambio de diseño, no hecho). |
+| M-10 | ✅ Corregido y verificado | Índice de facturas por coche: Resumen anual con 10.000 facturas en 10 ms. |
+| M-11 | ✅ Corregido | Ver C-09. |
+| M-12 | 🟡 Parcial | La tipografía va incluida en la app (ya no se pide a Google). El dominio compartido de GitHub Pages y el DNI sin cifrar en las copias siguen igual: requieren un dominio propio y una decisión sobre cifrado. |
+| B-01 | ✅ Corregido y verificado | 1,005 → 1,01. |
+| B-02 | ✅ Parcial | Quitados `nextNum` y `DEFAULT_NEXT`. La duplicación entre facturas emitidas y recibidas se mantiene para no arriesgar. |
+| B-03 | ✅ Corregido | Filas abribles con teclado (Tab + Intro) y foco en el formulario al abrirlo. |
+| B-04 | ✅ Corregido y verificado | `2026-001` y `2026-0001` se consideran el mismo número. |
+| B-05 | ✅ Corregido | «Última copia» solo se apunta si la descarga funcionó. |
+| B-06 | ✅ Corregido | Los cambios hechos durante una sincronización se suben al terminar. |
+| B-07 | ✅ Corregido | La descarga por páginas ya no puede saltarse filas con la misma hora. |
+| B-08 | ✅ Corregido | Días en stock con fechas locales. |
+| B-09 | 🟡 Parcial | Renombrado el CSV. El nombre de la app («Gestión Compraventa» frente a carInvent) y la palabra «Prototipo» no se han tocado: es una decisión de marca. |
+| R-01 | ✅ Hecho | Copia automática antes de restaurar, de «Usar solo los de la cuenta» y de cerrar sesión con cambios sin subir. |
+| R-03 | ✅ Hecho | Avisos en el Resumen. |
+| R-04 | ✅ Hecho | Las pruebas de la auditoría están en `npm test`. |
+| R-02, R-05 | ⏸ No hecho | Buscador y versión de formato de datos: mejoras opcionales. |
+
+**Sin probar todavía**: Supabase real (la sincronización se ha probado con un servidor falso), móviles reales, importación desde Drive.

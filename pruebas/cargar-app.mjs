@@ -17,7 +17,7 @@ export function cargarApp() {
     throw new Error('No se encuentra el bloque de cálculos en web/index.html (buscaba «' + INICIO.trim() + '» y «' + FIN + '»).');
   }
   const codigo = html.slice(a + 1, b) +
-    '\n;globalThis.__app={num,r2,lineTot,calcEmi,costeRec,coche,resumen,S};';
+    '\n;globalThis.__app={num,r2,eur,fdate,okFecha,qOf,inF,normN,lineTot,calcEmi,costeRec,coche,resumen,rebuPorFactura,S};';
 
   const nada = () => {};
   const elemento = { style: {}, classList: { add: nada, remove: nada, toggle: nada } };

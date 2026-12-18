@@ -10,9 +10,9 @@ const ts = () => { let t = Date.now(); if (t <= last) t = last + 1; last = t; re
 function srv(dev, op, a) {
   if (offline[dev]) throw new Error('Failed to fetch');
   if (!a.user) return { data: null, error: { message: 'JWT expired' } };
-  if (op === 'upsert') { for (const r of a.rows) tabla.set(a.user + '|' + r.lista + '|' + r.id, { ...structuredClone(r), user: a.user, actualizado: ts() }); return { error: null }; }
+  if (op === 'upsert') { const data = []; for (const r of a.rows) { const row = { ...structuredClone(r), user: a.user, actualizado: ts() }; tabla.set(a.user + '|' + r.lista + '|' + r.id, row); data.push({ lista: r.lista, id: r.id, actualizado: row.actualizado }); } return { data, error: null }; }
   let rows = [...tabla.values()].filter(r => r.user === a.user);
-  for (const [f, c, v] of a.st.filters) rows = rows.filter(r => f === 'eq' ? r[c] === v : r[c] > v);
+  for (const [f, c, v] of a.st.filters) rows = rows.filter(r => f === 'eq' ? r[c] === v : f === 'in' ? v.includes(r[c]) : f === 'gte' ? r[c] >= v : r[c] > v);
   if (a.st.head) return { count: rows.length, data: null, error: null };
   rows.sort((x, y) => x.actualizado.localeCompare(y.actualizado)); if (a.st.limit) rows = rows.slice(0, a.st.limit);
   return { data: rows.map(r => ({ lista: r.lista, id: r.id, datos: r.datos, borrado: r.borrado, actualizado: r.actualizado })), error: null };
@@ -63,7 +63,7 @@ if (process.env.SOLO_S9) {
   await A.offline(true); await escribir(A, { id: 'x', matricula: '1111AAA', modelo: 'Editado en A (sin conexión, 10:00)', extras: [] });
   await espera(50); await escribir(B, { id: 'x', matricula: '1111AAA', modelo: 'Editado en B (10:05, más reciente)', extras: [] }); await B.sync();
   await A.offline(false); await A.sync(); await B.sync();
-  out('S2 edición del mismo coche en dos dispositivos → A:', (await A.coche('x'))?.modelo, '| B:', (await B.coche('x'))?.modelo, '| nube:', tabla.get('uid-roman@ejemplo.test|coches|x').datos?.modelo, '· aviso de conflicto: ninguno');
+  out('S2 edición del mismo coche en dos dispositivos → A:', (await A.coche('x'))?.modelo, '| B:', (await B.coche('x'))?.modelo, '| nube:', tabla.get('uid-roman@ejemplo.test|coches|x').datos?.modelo, '· conflictos guardados en A:', await A.page.evaluate(() => window.gcCloud.state.conflicts), JSON.stringify(await A.page.evaluate(() => window.gcCloud.conflictos().map(c => c.version_de_este_dispositivo.modelo))));
   // S3 borrar en uno y editar en otro
   await A.offline(true); await borrar(A, 'x');
   await escribir(B, { id: 'x', matricula: '1111AAA', modelo: 'Precio y gastos actualizados en B', extras: [{ c: 'Neumáticos', imp: 400 }] }); await B.sync();
@@ -97,9 +97,11 @@ if (process.env.SOLO_S9) {
   out('S6 tras caducar la sesión: indicador =', await D.page.locator('#lock').textContent(), '· datos de la cuenta 1 siguen en el dispositivo:', !!(await D.coche('k1')));
   await D.entrar('cuenta2@ejemplo.test'); await D.page.waitForTimeout(200);
   out('   entra la cuenta 2 → pregunta:', JSON.stringify((await D.estado()).choice));
-  await D.page.evaluate(() => window.gcCloud.resolveChoice('merge'));
-  out('   «Juntar los dos» → coches de la cuenta 1 subidos a la cuenta 2:', [...tabla.values()].filter(r => r.user === 'uid-cuenta2@ejemplo.test' && r.lista === 'coches').map(r => r.datos.modelo));
-  out('   el cambio pendiente k3 de la cuenta 1 está en la cuenta 1:', tabla.has('uid-cuenta1@ejemplo.test|coches|k3'));
+  out('   «Juntar» con otra cuenta →', await D.page.evaluate(() => window.gcCloud.resolveChoice('merge').then(() => 'permitido', e => 'rechazado: ' + e.message)));
+  await D.page.goto(URL + '#ajustes'); await D.page.waitForTimeout(200);
+  out('   botones que ofrece la app:', await D.page.locator('#acct button').allTextContents());
+  await D.page.evaluate(() => window.gcCloud.cancelChoice()); await D.entrar('cuenta1@ejemplo.test'); await D.page.waitForTimeout(300);
+  out('   tras volver a la cuenta 1: k3 subido a la cuenta 1 =', tabla.has('uid-cuenta1@ejemplo.test|coches|k3'), '· coches de la cuenta 1 en la cuenta 2 =', [...tabla.values()].filter(r => r.user === 'uid-cuenta2@ejemplo.test' && r.lista === 'coches').map(r => r.datos.modelo));
   await D.ctx.close(); await O.ctx.close();
 }
 // S7 elegir «Usar solo los de la cuenta» tras descargar una copia (escribe ajustes) mientras se pregunta
@@ -129,8 +131,9 @@ if (process.env.SOLO_S9) {
   await B.entrar('r@ejemplo.test'); await B.sync();
   for (let i = 0; i < 3; i++) await escribir(B, { id: 'nuevo' + i, matricula: 'N' + i, modelo: 'Coche registrado después en B', extras: [] }); await B.sync(); await A.sync();
   await A.page.goto(URL + '#ajustes'); await A.page.waitForTimeout(200);
-  await A.page.setInputFiles('#bk_up', '/tmp/copia-antigua.json'); await A.page.click('#cy'); await A.page.waitForTimeout(500); await A.sync(); await B.sync();
-  out('S8 restaurar copia antigua en A → coches en B:', await B.page.evaluate(() => Object.keys(localStorage).filter(k => k.includes('/coches/')).length), '(antes 4) · sin copia automática previa');
+  await A.page.setInputFiles('#bk_up', '/tmp/copia-antigua.json'); const aviso = await A.page.locator('#cf p').textContent();
+  const [prev] = await Promise.all([A.page.waitForEvent('download'), A.page.click('#cy')]); await A.page.waitForTimeout(500); await A.sync(); await B.sync();
+  out('S8 restaurar copia antigua en A → aviso:', aviso, '· copia previa descargada:', prev.suggestedFilename(), '· coches en B:', await B.page.evaluate(() => Object.keys(localStorage).filter(k => k.includes('/coches/')).length), '(antes 4: se sustituye todo, como avisa)');
   await A.ctx.close(); await B.ctx.close();
 }
 await browser.close();

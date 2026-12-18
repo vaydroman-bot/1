@@ -1,0 +1,2 @@
+Archivo (Omnibus-Type), licencia SIL Open Font License 1.1: https://openfontlicense.org
+Descargada de Google Fonts para servirla desde la propia app (sin enviar la IP del usuario a Google).

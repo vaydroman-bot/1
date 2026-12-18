@@ -19,8 +19,10 @@ const SHELL = [
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
+  'fonts/archivo-latin.woff2',
+  'fonts/archivo-latin-ext.woff2',
 ];
-const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const FONTS = /^$/; // la tipografía va incluida en la app (fonts/), ya no se pide a Google
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
@@ -53,7 +55,18 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Archivos de la app y tipografías: la copia guardada al instante y se actualiza por detrás.
+  // Código de la app que cambia con cada versión: primero la red, como la página, para que una
+  // página nueva nunca se ejecute con estos archivos antiguos. Sin conexión, la copia guardada.
+  if (url.origin === location.origin && /\/(config|local-store|cloud-sync)\.js$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req)
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+        .catch(() => caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true })))
+    );
+    return;
+  }
+
+  // Librerías, iconos y tipografías: la copia guardada al instante y se actualiza por detrás.
   if (url.origin === location.origin || FONTS.test(req.url)) {
     e.respondWith(
       caches.open(VERSION).then(async c => {
