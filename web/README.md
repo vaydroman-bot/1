@@ -10,6 +10,7 @@ Archivos:
 - `local-store.js`: guarda los datos en el navegador cuando la app no se abre en claude.ai.
 - `manifest.webmanifest`, `sw.js` e `icons/`: hacen la app instalable y que funcione sin conexión.
 - `config.js`, `cloud-sync.js` y `supabase.min.js` (supabase-js 2.119.2, MIT): cuentas y datos en la nube.
+- `fonts/`: tipografía Archivo (SIL OFL 1.1) incluida en la app, para no cargarla de Google.
 
 ## Dónde se guardan los datos
 
@@ -38,7 +39,9 @@ En **Ajustes → Copia de seguridad**:
 - **Descargar copia completa**: guarda un archivo `.json` con los datos del negocio,
   las facturas emitidas y recibidas y los coches (los PDF de Drive no se incluyen, solo sus enlaces).
 - **Restaurar copia**: carga ese archivo y **sustituye** todos los datos actuales
-  (pide confirmación). Sirve para recuperar datos o pasarlos a otro dispositivo.
+  (pide confirmación y antes descarga una copia de lo que hay). Con la nube activa, el
+  cambio llega a todos los dispositivos de la cuenta. Una copia con fechas o importes no
+  válidos se rechaza entera. Sirve para recuperar datos o pasarlos a otro dispositivo.
 
 Funciona igual dentro y fuera de claude.ai.
 
@@ -81,6 +84,11 @@ el email y un código de 6 cifras, sin contraseña. Después:
   conexión y cada minuto. Arriba se ve el estado: *Sincronizado*, *Sin conexión · N sin subir*…
 - Si un dispositivo ya tenía datos y la cuenta también, la app pregunta si juntarlos o usar
   solo los de la cuenta. Al juntar, los datos del negocio de la cuenta se respetan.
-- Al cerrar sesión se quitan los datos del dispositivo; siguen en la cuenta.
+  Si los datos del dispositivo son de **otra cuenta**, no se pueden juntar.
+- Si el mismo registro se cambió en dos dispositivos, se queda la versión de la nube y la
+  del dispositivo se guarda aparte (Ajustes → Cuenta y nube → Descargar mis versiones).
+- Si la sesión caduca, arriba se ve «Sesión caducada» y los cambios esperan a que vuelvas a entrar.
+- Al cerrar sesión se quitan los datos del dispositivo; siguen en la cuenta. Si quedan
+  cambios sin subir, antes se descarga una copia.
 
 Con `config.js` vacío no aparece nada de esto y la app funciona solo en el dispositivo.

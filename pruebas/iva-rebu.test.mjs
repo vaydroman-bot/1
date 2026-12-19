@@ -26,7 +26,7 @@ describe('num: lee importes escritos a la española', () => {
     assert.equal(num(null), 0);
     assert.equal(num('abc'), 0);
   });
-  test('«10.000» sin coma debería leerse como diez mil', { todo: 'hoy se lee como 10: ver README' }, () => {
+  test('«10.000» sin coma se lee como diez mil', () => {
     assert.equal(num('10.000'), 10000);
   });
 });

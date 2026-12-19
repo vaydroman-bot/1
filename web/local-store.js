@@ -35,22 +35,52 @@
     return { id: path.slice(path.lastIndexOf('/') + 1), exists: v !== undefined, data: () => v };
   }
 
-  function colSnap(path) {
+  // Copia en memoria de cada colección (ruta → Map id → datos), para no releer y analizar
+  // todo el almacenamiento en cada cambio. Se invalida si otra pestaña cambia los datos.
+  const cache = new Map();
+  function colMap(path) {
+    let m = cache.get(path);
+    if (m) return m;
+    m = new Map();
     const pre = key(path) + '/';
-    const docs = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (k && k.startsWith(pre) && !k.slice(pre.length).includes('/')) {
-        docs.push(docSnap(k.slice(PREFIX.length)));
+        const v = readDoc(k.slice(PREFIX.length));
+        if (v !== undefined) m.set(k.slice(pre.length), v);
       }
     }
-    return { docs: docs.filter(d => d.exists), size: docs.length, empty: !docs.length };
+    cache.set(path, m);
+    return m;
+  }
+  function cacheSet(path, val) {
+    const m = cache.get(parentOf(path));
+    if (!m) return;
+    const id = path.slice(path.lastIndexOf('/') + 1);
+    if (val == null) m.delete(id); else m.set(id, val);
   }
 
+  function colSnap(path) {
+    const docs = [];
+    for (const [id, v] of colMap(path)) docs.push({ id, exists: true, data: () => v });
+    return { docs, size: docs.length, empty: !docs.length };
+  }
+
+  // Los avisos se agrupan: muchos cambios seguidos (sincronización, restaurar copia) = un solo repintado
+  const pendDocs = new Set(), pendCols = new Set();
+  let flushTimer = null;
+  function flush() {
+    flushTimer = null;
+    const docs = [...pendDocs], cols = [...pendCols];
+    pendDocs.clear(); pendCols.clear();
+    for (const p of docs) for (const l of docListeners.get(p) || []) { try { l.ok(docSnap(p)); } catch (e) { l.err(e); } }
+    for (const p of cols) { const snap = colSnap(p); for (const l of colListeners.get(p) || []) { try { l.ok(snap); } catch (e) { l.err(e); } } }
+  }
   function notify(path) {
-    for (const l of docListeners.get(path) || []) later(() => l.ok(docSnap(path)));
+    if (docListeners.has(path)) pendDocs.add(path);
     const parent = parentOf(path);
-    for (const l of colListeners.get(parent) || []) later(() => l.ok(colSnap(parent)));
+    if (colListeners.has(parent)) pendCols.add(parent);
+    if (!flushTimer) flushTimer = setTimeout(flush, 0);
   }
 
   function listen(map, path, snap, ok, err) {
@@ -75,11 +105,13 @@
           const val = JSON.parse(JSON.stringify(obj));
           try { localStorage.setItem(key(path), JSON.stringify(val)); }
           catch (e) { throw quotaError(e); }
+          cacheSet(path, val);
           notify(path);
           for (const h of writeHooks) { try { h(path, val); } catch (_) {} }
         },
         async delete() {
           localStorage.removeItem(key(path));
+          cacheSet(path, null);
           notify(path);
           for (const h of writeHooks) { try { h(path, null); } catch (_) {} }
         },
@@ -96,6 +128,7 @@
 
   // Cambios hechos en otra pestaña del mismo navegador
   addEventListener('storage', e => {
+    cache.clear();
     if (e.key === null) {
       for (const p of docListeners.keys()) notify(p);
       for (const p of colListeners.keys()) for (const l of colListeners.get(p)) later(() => l.ok(colSnap(p)));
@@ -130,7 +163,11 @@
     // Cambio llegado de la nube: se guarda y se avisa a la app, sin volver a subirlo
     apply(path, value) {
       if (value == null) localStorage.removeItem(key(path));
-      else localStorage.setItem(key(path), JSON.stringify(value));
+      else {
+        try { localStorage.setItem(key(path), JSON.stringify(value)); }
+        catch (e) { throw quotaError(e); }
+      }
+      cacheSet(path, value == null ? null : JSON.parse(JSON.stringify(value)));
       notify(path);
     },
     paths() {
