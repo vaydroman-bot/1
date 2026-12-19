@@ -26,6 +26,9 @@ input,select,textarea{font-size:16px;background:var(--card);border:1px solid var
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 label{display:block;font-size:13px;color:var(--mut);font-weight:600}
 label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
+/* iPhone: el campo de fecha nativo es más ancho y alto que los demás y se sale de la columna */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-height:calc(1.5em + 22px);text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;color:var(--ink)}
 .btn.p{background:var(--nav2);border-color:var(--nav2);color:#fff}
 .btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -838,19 +841,33 @@ function editCoche(c0){
  c.extras=c.extras||[];
  const fi=(id,l,v,extra)=>'<label>'+l+'<input id="'+id+'" value="'+esc(v??'')+'" '+(extra||'')+'></label>';
  const k=nuevo?null:coche(c);
+ // Precio de compra: sin factura se guarda como el gasto «Es la compra»; con factura de compra asignada solo se muestra
+ const pcFac=k?k.recs.filter(r=>r.categoria==='Compra vehículo'):[];
+ function syncPc(){const el=$('#k_pc');if(!el||document.activeElement===el)return;const exC=c.extras.filter(x=>x.compra);
+  let v,l='Precio de compra (€)';
+  if(pcFac.length){v=eur(r2(sum(pcFac,r=>num(r.total))+sum(exC,x=>num(x.imp))));l='Precio de compra (con factura)'}
+  else if(exC.length>1){v=eur(r2(sum(exC,x=>num(x.imp))));l='Precio de compra (suma de abajo)'}
+  else v=exC.length?exC[0].imp:'';
+  el.value=v??'';el.disabled=!!pcFac.length||exC.length>1;$('#k_pcl').textContent=l}
  openDlg(nuevo?'Nuevo coche':cocheLbl(c),
  '<fieldset><legend>Vehículo</legend><div class="g2">'+fi('k_mat','Matrícula',c.matricula,'style="text-transform:uppercase"')+fi('k_mod','Marca y modelo',c.modelo)+fi('k_anio','Año',c.anio,'inputmode="numeric"')+fi('k_km','Kilómetros',c.km,'inputmode="numeric"')+fi('k_vin','Bastidor (opcional)',c.vin).replace('<label>','<label class="fm">')+'</div></fieldset>'+
- '<fieldset><legend>Compra y venta</legend><div class="g2">'+fi('k_fc','Fecha de compra',c.fechaCompra,'type="date"')+'<label>Origen<select id="k_or">'+['AUTO1','Copart','Particular','Concesionario','Otro'].map(o=>'<option'+(o===c.origen?' selected':'')+'>'+o+'</option>').join('')+'</select></label><label>Estado<select id="k_est">'+['En taller','En venta','Reservado'].map(o=>'<option'+(o===c.estado?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'+fi('k_obj','Precio objetivo de venta',c.precioObjetivo,'inputmode="decimal"')+'</div></fieldset>'+
+ '<fieldset><legend>Compra y venta</legend><div class="g2">'+fi('k_fc','Fecha de compra',c.fechaCompra,'type="date"')+'<label><span id="k_pcl">Precio de compra (€)</span><input id="k_pc" inputmode="decimal"></label><label>Origen<select id="k_or">'+['AUTO1','Copart','Particular','Concesionario','Otro'].map(o=>'<option'+(o===c.origen?' selected':'')+'>'+o+'</option>').join('')+'</select></label><label>Estado<select id="k_est">'+['En taller','En venta','Reservado'].map(o=>'<option'+(o===c.estado?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'+fi('k_obj','Precio objetivo de venta',c.precioObjetivo,'inputmode="decimal"')+'</div></fieldset>'+
  '<fieldset><legend>Gastos sin factura</legend><p class="mut" style="margin:0;font-size:14px">Para lo que pagaste sin factura (compra a particular, piezas en efectivo…). Las facturas recibidas asignadas a este coche se suman solas.</p><div id="k_ex"></div><div><button class="btn" id="k_add">+ Añadir gasto</button></div></fieldset>'+
  (k?'<div id="k_cu"></div>':''),
  (nuevo?'':'<button class="btn g" id="k_del" style="margin-right:auto;color:var(--acc)">Eliminar</button>')+(nuevo?'':'<button class="btn" id="k_just">Justificante compra particular</button><button class="btn" id="k_vender">Añadir factura de venta</button>')+'<button class="btn p" id="k_save">Guardar</button>');
  function drawEx(){
   $('#k_ex').innerHTML=c.extras.map((x,i)=>'<div class="exl" data-i="'+i+'"><label class="ec">Concepto<input data-k="c" value="'+esc(x.c)+'"></label><label>Importe (€)<input data-k="imp" inputmode="decimal" value="'+esc(x.imp)+'"></label><label class="chk ek"><input type="checkbox" data-k="compra"'+(x.compra?' checked':'')+'><span>Es la compra</span></label><button class="btn g" data-x="'+i+'" aria-label="Quitar gasto">✕</button></div>').join('');
-  for(const inp of $('#k_ex').querySelectorAll('input'))inp.oninput=inp.onchange=e=>{const i=+e.target.closest('.exl').dataset.i;const kk=e.target.dataset.k;c.extras[i][kk]=kk==='compra'?e.target.checked:e.target.value;drawCu()};
+  for(const inp of $('#k_ex').querySelectorAll('input'))inp.oninput=inp.onchange=e=>{const i=+e.target.closest('.exl').dataset.i;const kk=e.target.dataset.k;c.extras[i][kk]=kk==='compra'?e.target.checked:e.target.value;syncPc();drawCu()};
   for(const b of $('#k_ex').querySelectorAll('[data-x]'))b.onclick=()=>{c.extras.splice(+b.dataset.x,1);drawEx();drawCu()};
+  syncPc();
  }
 
  function drawCu(){if(!$('#k_cu'))return;const cc=Object.assign({},c,{extras:c.extras.filter(x=>String(x.c).trim()||num(x.imp)).map(x=>({c:x.c,imp:num(x.imp),compra:!!x.compra}))});const k=coche(cc);$('#k_cu').innerHTML=(true?'<fieldset><legend>Cuentas del coche</legend><div class="g2w"><div class="tot" style="justify-self:stretch"><div><span>Compra</span><span>'+eur(k.compraCoste)+'</span></div><div><span>Reparación y gastos</span><span>'+eur(k.gastos)+'</span></div><div class="T"><span>Total invertido</span><span>'+eur(k.invertido)+'</span></div>'+(k.vendido?'<div><span>Venta</span><span>'+eur(k.venta)+'</span></div>'+(k.ivaRebu?'<div><span>IVA margen REBU</span><span>−'+eur(k.ivaRebu)+'</span></div>':'')+'<div class="T"><span>Beneficio</span><span class="'+(k.benef>=0?'pos':'neg')+'">'+eur(k.benef)+'</span></div>':'')+'</div><div><b style="font-size:14px">Facturas de este coche</b>'+(k.recs.length||cc.extras.length?'<table style="margin-top:6px"><tbody>'+k.recs.map(r=>'<tr><td>'+fdate(r.fecha)+'<div class="mut" style="font-size:13px">'+esc(r.proveedor)+' · '+esc(r.categoria)+'</div></td><td class="n">'+eur(costeRec(r))+'</td></tr>').join('')+cc.extras.map(x=>'<tr><td>'+esc(x.c||'Gasto sin factura')+'<div class="mut" style="font-size:13px">Sin factura'+(x.compra?' · Compra':'')+'</div></td><td class="n">'+eur(x.imp)+'</td></tr>').join('')+k.ventas.map(f=>'<tr><td>Venta '+esc(f.num)+'<div class="mut" style="font-size:13px">'+esc(f.cliente?.nombre)+'</div></td><td class="n pos">'+eur(f.tipo==='venta_rebu'?calcEmi(f).total:calcEmi(f).base)+'</td></tr>').join('')+'</tbody></table>':'<p class="mut" style="font-size:14px">Ninguna todavía. En <b>Facturas recibidas</b>, elige este coche al añadir una factura.</p>')+'</div></div></fieldset>':'')}
+ $('#k_pc').oninput=e=>{const v=e.target.value,i=c.extras.findIndex(x=>x.compra);
+  if(i<0){if(!v.trim())return;c.extras.push({c:'Compra del coche',imp:v,compra:true})}
+  else if(!v.trim()&&(!String(c.extras[i].c).trim()||c.extras[i].c==='Compra del coche'))c.extras.splice(i,1);
+  else c.extras[i].imp=v;
+  drawEx();drawCu()};
  drawEx();drawCu();$('#k_add').onclick=()=>{c.extras.push({c:'',imp:'',compra:!c.extras.length&&$('#k_or').value==='Particular'&&!(k&&k.compra)});drawEx()};
  const collect=()=>{Object.assign(c,{matricula:$('#k_mat').value.trim().toUpperCase(),modelo:$('#k_mod').value.trim(),anio:$('#k_anio').value.trim(),km:$('#k_km').value.trim(),vin:$('#k_vin').value.trim(),fechaCompra:$('#k_fc').value,origen:$('#k_or').value,estado:$('#k_est').value,precioObjetivo:num($('#k_obj').value)||'',extras:c.extras.filter(x=>String(x.c).trim()||num(x.imp)).map(x=>Object.assign({c:String(x.c).trim(),imp:r2(num(x.imp)),compra:!!x.compra},x.just&&x.compra?{just:true}:{},x.inv&&x.compra?{inv:true}:{}))});if(!c.matricula&&!c.modelo)return toast('Pon la matrícula o el modelo',1),null;return c};
  const checkCoche=async()=>{
